@@ -1,0 +1,19 @@
+# data, runs and results (large, and the panoramas show people and cars: keep them out of a public repo)
+data/
+outputs/
+runs/
+*.las
+*.laz
+# models: only the RDD2022 detector + verifier are used. The Torino fine-tuned model is not part of the method.
+models/torino_detector.pt
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+# fine-tuning on the survey data: not part of the method
+scripts/build_torino_finetune.py

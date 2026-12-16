@@ -1,0 +1,34 @@
+# panodamage config for models trained on RDD2022 (see panodamage/rdd.py).
+# The same weights work on 360° panoramas: projection.mode auto re-projects them
+# into perspective views, which look like RDD2022's dashboard images.
+
+classes:                       # order = class ids written by `import-rdd`
+  - {name: longitudinal_crack, type: crack}    # D00, D01
+  - {name: transverse_crack,   type: crack}    # D10, D11
+  - {name: alligator_crack,    type: crack}    # D20
+  - {name: pothole,            type: pothole}  # D40
+  - {name: manhole,            type: manhole}  # D50
+
+projection:
+  mode: auto
+  views:
+    yaws: [-180, -135, -90, -45, 0, 45, 90, 135]
+    pitches: [-20, -50]        # closer to the dashboard viewpoint of RDD2022
+    fov: 90
+    size: 640
+  flat:
+    tile_size: 1024
+    overlap: 0.2
+    roi_top: 0.0               # RDD images are already framed on the road
+
+detector:
+  weights: models/rdd2022_detector.pt
+  imgsz: 640
+  conf: 0.10
+  batch: 16
+
+verifier:
+  model: models/rdd2022_verifier.joblib
+
+fusion:
+  per_class_min_score: {longitudinal_crack: 0.25, transverse_crack: 0.25, alligator_crack: 0.25, pothole: 0.30, manhole: 0.35}

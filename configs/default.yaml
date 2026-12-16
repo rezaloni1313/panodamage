@@ -1,0 +1,66 @@
+# panodamage – default configuration
+# Every key is optional; omitted keys use the defaults in panodamage/config.py.
+
+classes:                      # order = class ids in your YOLO labels
+  - {name: crack,   type: crack}
+  - {name: pothole, type: pothole}
+  - {name: manhole, type: manhole}
+  # Sub-classes are fine, e.g.:
+  # - {name: longitudinal_crack, type: crack}
+  # - {name: alligator_crack,    type: crack}
+
+projection:
+  mode: auto                  # auto (2:1 aspect => 360°) | equirect | flat
+  views:                      # perspective views cut from 360° panoramas
+    yaws: [-180, -135, -90, -45, 0, 45, 90, 135]
+    pitches: [-25, -60]       # look down at the road: near field (-60) and far field (-25)
+    fov: 90
+    size: 1024
+  flat:                       # sliding window for non-360 (wide / stitched) images
+    tile_size: 1024
+    overlap: 0.25
+    roi_top: 0.35             # skip top 35% (sky, facades)
+
+detector:
+  weights: models/detector.pt # produced by `python -m panodamage train-detector`
+  imgsz: 1024
+  conf: 0.15                  # low on purpose: the verifier + fusion filter afterwards
+  iou: 0.5
+  device: auto
+  half: false
+  augment: false              # test-time augmentation (+recall, ~2x slower)
+  batch: 8
+  border_margin_px: 6
+  border_penalty: 0.85
+
+verifier:
+  enabled: true
+  model: models/verifier.joblib
+  weight: 0.35                # fused = 0.65 * detector + 0.35 * verifier
+  reject_background_prob: 0.85
+  crop_size: 96
+  context: 0.15
+
+fusion:
+  method: wbf                 # wbf | nms
+  iou_thr: 0.45
+  min_score: 0.30
+  per_class_min_score: {crack: 0.30, pothole: 0.35, manhole: 0.40}
+  min_views_for_full_score: 1
+
+geometry:
+  camera_height_m: 2.5        # lens height above the road (vehicle roof mount)
+  max_distance_m: 30
+  pixels_per_meter: null      # set for orthographic (top-down) flat images
+
+severity:
+  crack_width_mm: [3, 10]     # <=3 low, <=10 medium, >10 high
+  crack_length_m: [1, 5]
+  pothole_area_m2: [0.1, 0.5]
+  manhole_surround_damage: [0.03, 0.08]
+
+output:
+  save_visualization: true
+  save_tiles: false
+  save_masks: false
+  jpeg_quality: 92

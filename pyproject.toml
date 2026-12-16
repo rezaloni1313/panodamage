@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panodamage"
+version = "1.0.0"
+description = "Road damage (crack, pothole, manhole) detection in 360° and wide panorama images with deep learning + machine learning"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.3",
+  "joblib>=1.3",
+  "tqdm>=4.65",
+  "ultralytics>=8.3",
+]
+
+[project.optional-dependencies]
+gis = ["geopandas>=0.14", "shapely>=2.0", "pyproj>=3.6", "pyogrio>=0.7", "matplotlib>=3.8", "scipy>=1.11", "laspy>=2.5"]
+roadmask = ["transformers>=4.44"]          # scripts/road_mask_vistas.py (Mask2Former, needs torch with CUDA)
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+panodamage = "panodamage.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["panodamage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

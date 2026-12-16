@@ -1,0 +1,44 @@
+# DENSE VIEWS variant of torino_mms.yaml.
+# Mobile-mapping panoramas (12288x6144 equirectangular, ETRS89 / UTM 32N trajectory)
+# with the RDD2022-trained model. The vehicle hides the road below ~34 deg
+# under the horizon, so one row of views looking slightly down covers all the
+# visible road (from ~4 m to ~30 m).
+
+classes:
+  - {name: longitudinal_crack, type: crack}
+  - {name: transverse_crack,   type: crack}
+  - {name: alligator_crack,    type: crack}
+  - {name: pothole,            type: pothole}
+  - {name: manhole,            type: manhole}
+
+projection:
+  mode: equirect
+  mask: data/torino/vehicle_mask.png      # vehicle_mask4 from the project share
+  mask_max_overlap: 0.15
+  views:
+    # Two rings, narrower field of view: ~1.3x more pixels per metre of road, and the
+    # steep ring sees the lateral strips (2-6 m from the track) at close range (SAHI-style).
+    yaws: [-180, -150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150]
+    pitches: [-15, -40]
+    fov: 70
+    size: 960
+
+detector:
+  weights: models/rdd2022_detector.pt
+  imgsz: 960
+  conf: 0.10
+  batch: 8
+
+verifier:
+  model: models/rdd2022_verifier.joblib
+
+fusion:
+  per_class_min_score: {longitudinal_crack: 0.25, transverse_crack: 0.25, alligator_crack: 0.25, pothole: 0.30, manhole: 0.35}
+
+geometry:
+  camera_height_m: 2.5     # replaced by the LiDAR-measured value via --camera-height
+  max_distance_m: 20
+  crs: EPSG:25832
+
+output:
+  save_visualization: true
