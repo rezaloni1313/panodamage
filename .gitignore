@@ -1,6 +1,11 @@
 # data, runs and results (large, and the panoramas show people and cars: keep them out of a public repo)
 data/
-outputs/
+outputs/*
+# published results: section 2 only (figures, tables, GeoJSON; no caches or logs)
+!outputs/final/
+outputs/final/*
+!outputs/final/section2/
+outputs/final/section2/*.log
 runs/
 *.las
 *.laz

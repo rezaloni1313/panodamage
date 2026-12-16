@@ -1,0 +1,70 @@
+{
+ "cracks": 168,
+ "severity": {
+  "high": 9,
+  "rule_alligator": 9,
+  "medium": 130,
+  "rule_resolved": 57,
+  "low": 29,
+  "rule_thin": 29,
+  "rule_not_measured": 73
+ },
+ "width_mm_percentiles_5_25_50_75_95": [
+  3.6,
+  6.4,
+  7.6,
+  10.0,
+  14.8
+ ],
+ "native_mm_median": 3.4,
+ "rule": {
+  "thin_px": 2.0,
+  "alligator_share": 0.5,
+  "spalled": 0.25,
+  "wide_mm": 75.0
+ },
+ "length_m": {
+  "low": 114.6,
+  "medium": 340.9,
+  "high": 32.0
+ },
+ "vs_expert": {
+  "matched_reference_cracks": 117,
+  "confusion_expert_rows_ai_cols": {
+   "low": {
+    "low": 7,
+    "medium": 18,
+    "high": 0
+   },
+   "medium": {
+    "low": 11,
+    "medium": 59,
+    "high": 3
+   },
+   "high": {
+    "low": 2,
+    "medium": 16,
+    "high": 1
+   }
+  },
+  "agreement": 0.573,
+  "within_one_level": 0.983,
+  "cohen_kappa": 0.075,
+  "length_m_by_severity": {
+   "expert": {
+    "low": 33.352486312389374,
+    "medium": 252.58978635072708,
+    "high": 170.28944969177246
+   },
+   "ai": {
+    "low": 114.58,
+    "medium": 340.95,
+    "high": 32.0
+   }
+  },
+  "by_method": {
+   "Image": 0.573,
+   "Manual": 0.571
+  }
+ }
+}

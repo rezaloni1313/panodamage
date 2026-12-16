@@ -295,3 +295,12 @@ tests/           geometry, fusion, measurement, verifier, end-to-end on syntheti
 * Crack width below about 1 px in the view cannot be resolved. Use higher `views.size` for hairline cracks.
 * Detection quality depends on your labelled data. Train and evaluate on imagery from your own
   camera, season and road type.
+
+## Published results: section 2
+
+`outputs/final/section2/` holds the final results of the survey's section 2 (200 m, 7 sample units), traditional
+workflow (LiDAR MMS + expert, LiDAR360) against the AI workflow: [RESULTS.md](outputs/final/section2/RESULTS.md)
+(road mask, damages, crack severity, PCI), [VALIDATION.md](outputs/final/section2/VALIDATION.md) (precision,
+recall, F1, AP / mAP, repeatability, PCI agreement), the figures in `figures/` (fig1 road mask, fig2 damage maps,
+fig3 PCI map, fig4 crack severity map, fig5 damage photos, fig6 road masks against the LiDAR road) and the damages
+and PCI as GeoJSON / CSV (EPSG:25832). The panoramas and point clouds themselves are not published.

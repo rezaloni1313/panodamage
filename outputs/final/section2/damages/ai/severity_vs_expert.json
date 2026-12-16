@@ -1,0 +1,39 @@
+{
+ "matched_reference_cracks": 117,
+ "confusion_expert_rows_ai_cols": {
+  "low": {
+   "low": 7,
+   "medium": 18,
+   "high": 0
+  },
+  "medium": {
+   "low": 11,
+   "medium": 59,
+   "high": 3
+  },
+  "high": {
+   "low": 2,
+   "medium": 16,
+   "high": 1
+  }
+ },
+ "agreement": 0.573,
+ "within_one_level": 0.983,
+ "cohen_kappa": 0.075,
+ "length_m_by_severity": {
+  "expert": {
+   "low": 33.352486312389374,
+   "medium": 252.58978635072708,
+   "high": 170.28944969177246
+  },
+  "ai": {
+   "low": 114.58,
+   "medium": 340.95,
+   "high": 32.0
+  }
+ },
+ "by_method": {
+  "Image": 0.573,
+  "Manual": 0.571
+ }
+}

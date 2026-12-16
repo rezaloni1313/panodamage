@@ -1,0 +1,12 @@
+{
+ "ai": {
+  "linear": 168,
+  "manhole": 24
+ },
+ "ai_from_damage_pipeline": 24,
+ "traditional": {
+  "linear": 127,
+  "pothole": 3
+ },
+ "reference_skipped": 2
+}

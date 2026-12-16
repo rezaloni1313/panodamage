@@ -1,0 +1,152 @@
+{
+ "distances_m": [
+  0.25,
+  0.5,
+  1.0
+ ],
+ "groups": {
+  "linear": {
+   "0.25": {
+    "reference": 127,
+    "ai": 168,
+    "ref_found": 117,
+    "ai_correct": 156,
+    "precision": 0.9285714285714286,
+    "recall": 0.9212598425196851,
+    "F1": 0.924901185770751,
+    "AP": 0.8906915914785791,
+    "precision_chance": 0.5014880952380953,
+    "recall_chance": 0.547244094488189,
+    "F1_chance": 0.5190762971504299,
+    "AP_chance": 0.35815510515775983
+   },
+   "0.5": {
+    "reference": 127,
+    "ai": 168,
+    "ref_found": 119,
+    "ai_correct": 159,
+    "precision": 0.9464285714285714,
+    "recall": 0.937007874015748,
+    "F1": 0.9416946621873834,
+    "AP": 0.9167432148618292,
+    "precision_chance": 0.5535714285714286,
+    "recall_chance": 0.5984251968503937,
+    "F1_chance": 0.5690012070670772,
+    "AP_chance": 0.41803837153541606
+   },
+   "1.0": {
+    "reference": 127,
+    "ai": 168,
+    "ref_found": 121,
+    "ai_correct": 164,
+    "precision": 0.9761904761904762,
+    "recall": 0.952755905511811,
+    "F1": 0.9643308387598405,
+    "AP": 0.9413198350206224,
+    "precision_chance": 0.6279761904761905,
+    "recall_chance": 0.6633858267716535,
+    "F1_chance": 0.6399481569189248,
+    "AP_chance": 0.5149727476653081
+   }
+  },
+  "pothole": {
+   "0.25": {
+    "reference": 3,
+    "ai": 0,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "AP": 0.0,
+    "precision_chance": null,
+    "recall_chance": 0.0,
+    "F1_chance": null,
+    "AP_chance": 0.0
+   },
+   "0.5": {
+    "reference": 3,
+    "ai": 0,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "AP": 0.0,
+    "precision_chance": null,
+    "recall_chance": 0.0,
+    "F1_chance": null,
+    "AP_chance": 0.0
+   },
+   "1.0": {
+    "reference": 3,
+    "ai": 0,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "AP": 0.0,
+    "precision_chance": null,
+    "recall_chance": 0.0,
+    "F1_chance": null,
+    "AP_chance": 0.0
+   }
+  },
+  "manhole": {
+   "0.25": {
+    "reference": 0,
+    "ai": 24,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": 0.0,
+    "recall": null,
+    "F1": null,
+    "AP": null,
+    "precision_chance": 0.0,
+    "recall_chance": null,
+    "F1_chance": null,
+    "AP_chance": null
+   },
+   "0.5": {
+    "reference": 0,
+    "ai": 24,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": 0.0,
+    "recall": null,
+    "F1": null,
+    "AP": null,
+    "precision_chance": 0.0,
+    "recall_chance": null,
+    "F1_chance": null,
+    "AP_chance": null
+   },
+   "1.0": {
+    "reference": 0,
+    "ai": 24,
+    "ref_found": 0,
+    "ai_correct": 0,
+    "precision": 0.0,
+    "recall": null,
+    "F1": null,
+    "AP": null,
+    "precision_chance": 0.0,
+    "recall_chance": null,
+    "F1_chance": null,
+    "AP_chance": null
+   }
+  }
+ },
+ "repeatability": {
+  "ai_damages": 192,
+  "seen_in_2plus_panoramas": 0.6875,
+  "seen_in_3plus_panoramas": 0.5,
+  "median_panoramas": 2.5
+ },
+ "mAP": {
+  "0.25": 0.44534579573928956,
+  "0.5": 0.4583716074309146,
+  "1.0": 0.4706599175103112
+ }
+}

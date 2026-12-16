@@ -1,0 +1,18 @@
+DAMAGE MAP
+date 2026-12-16
+damages file: outputs/final/section2/damages/traditional/damages_clean.geojson
+title: Section 2 - Traditional workflow (LiDAR MMS + expert)
+
+damages per group: linear 123, alligator 0, pothole 3, manhole 0
+outside the main road: 4, of which linear 4, alligator 0, pothole 0, manhole 0  (not drawn, listed in outside_main_road.csv)
+main road shape 1890 m2 of 3371 m2; removed by (a) distance 1451 m2, (b) not connected 0 m2, (c) spurs 31 m2 (half width 5 m)
+damages in the file 130, skipped 0
+style: schematic-light (strips: schematic-light, tiles: schematic-light); road footprint: cloud
+street axis 61.6 deg, length along the axis 202 m, single pictures written 1, 2423 x 591 px at 0.100 m/px
+overview strips written 1 (of 1 planned), cell 0.1 m, strip length 300 m
+detail tiles written 0 (of 0 planned), tile 40 m, cell 0.05 m, zoom 1 -> 0.05 m/px
+background (lidar-intensity): intensity; cloud files 1
+cloud points read 42,847,354, inside the corridor (25 m) 25,484,908, used for z 3,000,000 (random subsample, limit 3,000,000)
+files not read (outside the corridor): 0; files with a read error: 0
+damages with a z: 130; damages outside the cloud (nearest cloud point farther than 2 m, drawn on the dark background, z empty): 0
+time 33.9 s
