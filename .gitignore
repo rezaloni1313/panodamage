@@ -22,3 +22,7 @@ dist/
 venv/
 # fine-tuning on the survey data: not part of the method
 scripts/build_torino_finetune.py
+# street panoramas with the damages drawn, local test report, share-folder guide: kept off the public repository
+outputs/final/section2/panoramas/
+tests/test_report.txt
+README_FIRST.md

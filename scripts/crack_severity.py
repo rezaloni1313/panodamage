@@ -208,8 +208,9 @@ def alligator_shares(feats, detections_csv):
 
 
 def compare(ai_feats, ref_path, out):
+    import os
     import geopandas as gpd
-    ref = gpd.read_file(ref_path)
+    ref = gpd.read_file(os.path.normpath(ref_path))   # //server/share paths need backslashes for GDAL
     tcol = "Damage Typ" if "Damage Typ" in ref else [c for c in ref.columns if "Type" in c][0]
     ref = ref[ref[tcol].astype(str).str.lower().str.contains("crack")].copy()
     ref["sev"] = ref["Severity"].astype(str).str.strip().str.lower()

@@ -1,9 +1,22 @@
 {
  "ai": {
-  "linear": 168,
-  "manhole": 24
+  "linear": 170,
+  "manhole": 23
  },
- "ai_from_damage_pipeline": 24,
+ "ai_from_damage_pipeline": 23,
+ "road_clip": {
+  "line_m_before": 1905.6,
+  "line_m_kept": 1861.8,
+  "crack_off_road": 8
+ },
+ "damage_pipeline_off_road": [
+  {
+   "group": "manhole",
+   "x": 394457.48,
+   "y": 4990837.88,
+   "road_share": 0.0
+  }
+ ],
  "traditional": {
   "linear": 127,
   "pothole": 3

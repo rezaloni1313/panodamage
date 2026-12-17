@@ -21,17 +21,20 @@ PANO="${PANO:-260116_082847707.jpg}"                       # panorama for the ro
 PY="${PY:-python}"
 GPU_PY="${GPU_PY:-$PY}"                                    # python with CUDA torch + transformers (road masks)
 VEH="${VEH:-$D/vehicle_mask4/vehicle_mask.png}"            # survey vehicle in the panoramas
-ROAD_MASKS="${ROAD_MASKS:-outputs/road_masks_vistas/$NAME}"  # road masks used for the AI damages
+ROAD_MASKS="${ROAD_MASKS:-outputs/road_masks_best/$NAME}"    # road masks used for the AI damages
+CAM_H="${CAM_H:-3.055}"                                    # camera height above the road (m), data/camera_heights.json
 OUT="outputs/final/$NAME"
 
-# 0. road masks: Mask2Former (Mapillary Vistas), best fit against the LiDAR road (scripts/eval_road_masks.py)
+# 0. road masks: Mask2Former (Mapillary Vistas) + the parked-car / curb rules, scored on the expert's
+#    carriageway units (scripts/eval_carriageway.py): sidewalks, parking, plazas, the parked side = not road
 #    set ROAD_MASKS="$DP_RUN/road_masks" to use the Grounded-SAM masks of damage_pipeline.py instead
 if [ ! -d "$ROAD_MASKS" ]; then
-    "$GPU_PY" scripts/road_mask_vistas.py --pano-dir "$PANOS" --out-dir "$ROAD_MASKS" --vehicle-mask "$VEH"
+    "$GPU_PY" scripts/road_mask_vistas.py --pano-dir "$PANOS" --out-dir "$ROAD_MASKS" --vehicle-mask "$VEH" --save-manholes
 fi
 
-# 1. damages of both workflows in the damage_pipeline.py format, every crack type = one crack class
-"$PY" scripts/export_dp_damages.py --run "$RUN" --road-masks "$ROAD_MASKS" --dp-clean "$DP_RUN/clean" \
+# 1. damages of both workflows in the damage_pipeline.py format, every crack type = one crack class;
+#    cracks cut to the road point by point, potholes/manholes (damage_pipeline.py) checked on the road mask
+"$PY" scripts/export_dp_damages.py --run "$RUN" --road-masks "$ROAD_MASKS" --dp-clean "$DP_RUN/clean" --camera-height "$CAM_H" \
     --reference "$REF" --traj "$TRAJ" --out-dir "$OUT/damages"
 
 # 1b. severity of every AI crack from the AI workflow only (crack opening in the panoramas, alligator class),
@@ -59,4 +62,7 @@ done
     --pci-units "$OUT/pci/pci_units.geojson" --out-dir "$OUT/figures"
 # 5. validation against the traditional damages
 "$PY" scripts/validate_section.py "$OUT" --dist 0.25 0.5 1.0 > /dev/null
+# 6. the final damages drawn on every panorama (road mask: not road greyed out)
+"$PY" scripts/draw_final_panos.py --damages "$OUT/damages/ai/damages_clean.geojson" --run "$RUN" --pano-dir "$PANOS" \
+    --road-masks "$ROAD_MASKS" --camera-height "$CAM_H" --out-dir "$OUT/panoramas"
 echo "results in $OUT"

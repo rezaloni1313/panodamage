@@ -2,551 +2,1576 @@
  "settings": {
   "las": "<SHARE>/damage detection (AI workflow)/Lidar data/Export1_2_2.las",
   "traj": "<SHARE>/damage detection (AI workflow)/panorama images/section 2/Export1_2_2.csv",
+  "units": "<SHARE>/damage detection and pci(circoscrizione 1)/export2/2/DamageBlock.shp",
   "mask": [
    "dp=<SHARE>/damage detection (AI workflow)/run_section2(circoscrizione 1)/road_masks",
-   "vistas=outputs/road_masks_vistas/section2"
+   "old_vistas=outputs/road_masks_vistas/section2",
+   "new=outputs/road_masks_best/section2"
   ],
   "vehicle_mask": "<SHARE>/damage detection (AI workflow)/vehicle_mask4/vehicle_mask.png",
   "ignore": "outputs/road_masks_vistas/section2_occluders",
-  "units": "<SHARE>/damage detection and pci(circoscrizione 1)/export2/2/DamageBlock.shp",
   "near": 3.0,
   "far": 15.0,
-  "every": 1,
-  "out_dir": "outputs/final/road_mask_eval_section2",
-  "figure_pano": "<SHARE>/damage detection (AI workflow)/panorama images/section 2/260116_082847707.jpg",
-  "label": [
-   "dp=damage_pipeline.py (Grounded-SAM)",
-   "vistas=Mask2Former, Mapillary Vistas + parked-side rules"
+  "buffer": 0.5,
+  "mask_size": "3072x1536",
+  "cache": "<cache>/ground_cache.npz",
+  "grid_cache": "<cache>/lidar_road_grid.npz",
+  "out_dir": "outputs/road_masks_best/eval_section2",
+  "figure": [
+   "<SHARE>/damage detection (AI workflow)/panorama images/section 2/260116_082909948.jpg",
+   "<SHARE>/damage detection (AI workflow)/panorama images/section 2/260116_082849608.jpg",
+   "<SHARE>/damage detection (AI workflow)/panorama images/section 2/260116_082847707.jpg",
+   "<SHARE>/damage detection (AI workflow)/panorama images/section 2/260116_082904413.jpg"
   ]
  },
  "panoramas": 101,
  "scores": {
   "dp": {
-   "iou": 0.6713,
-   "precision": 0.935,
-   "recall": 0.7041,
-   "f1": 0.8033,
-   "cells": 1023035,
-   "unseen_share": 0.1722,
-   "iou_seen_only": 0.7324,
-   "recall_units": 0.9058
+   "carriageway_recall": 0.9083,
+   "off_carriageway": 0.1653,
+   "off_lidar_ground": 0.065,
+   "lidar_iou": 0.6713,
+   "lidar_precision": 0.935,
+   "lidar_recall": 0.7041,
+   "road_cells": 340526,
+   "unit_cells": 273257
   },
-  "vistas": {
-   "iou": 0.6377,
-   "precision": 0.9706,
-   "recall": 0.6503,
-   "f1": 0.7788,
-   "cells": 1023035,
-   "unseen_share": 0.0001,
-   "iou_seen_only": 0.6379,
-   "recall_units": 0.9699
+  "old_vistas": {
+   "carriageway_recall": 0.9725,
+   "off_carriageway": 0.0533,
+   "off_lidar_ground": 0.0294,
+   "lidar_iou": 0.6377,
+   "lidar_precision": 0.9706,
+   "lidar_recall": 0.6503,
+   "road_cells": 302959,
+   "unit_cells": 273257
+  },
+  "new": {
+   "carriageway_recall": 0.9726,
+   "off_carriageway": 0.0149,
+   "off_lidar_ground": 0.0262,
+   "lidar_iou": 0.6125,
+   "lidar_precision": 0.9738,
+   "lidar_recall": 0.6228,
+   "road_cells": 289188,
+   "unit_cells": 273257
   }
  },
- "per_pano_iou": [
+ "per_pano": [
   {
    "pano": "260116_082841391",
-   "dp": 0.6584,
-   "vistas": 0.6204
+   "dp": {
+    "carriageway_recall": 0.8454,
+    "off_carriageway": 0.0818
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9986,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9986,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082842576",
-   "dp": 0.6796,
-   "vistas": 0.6147
+   "dp": {
+    "carriageway_recall": 0.8667,
+    "off_carriageway": 0.084
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9961,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9961,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082843289",
-   "dp": 0.7653,
-   "vistas": 0.6319
+   "dp": {
+    "carriageway_recall": 0.9559,
+    "off_carriageway": 0.0683
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9884,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9884,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082843853",
-   "dp": 0.7921,
-   "vistas": 0.657
+   "dp": {
+    "carriageway_recall": 0.9585,
+    "off_carriageway": 0.0657
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9875,
+    "off_carriageway": 0.0015
+   },
+   "new": {
+    "carriageway_recall": 0.9875,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082844340",
-   "dp": 0.8286,
-   "vistas": 0.6862
+   "dp": {
+    "carriageway_recall": 0.9632,
+    "off_carriageway": 0.0683
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.989,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.989,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082844766",
-   "dp": 0.8035,
-   "vistas": 0.7217
+   "dp": {
+    "carriageway_recall": 0.9143,
+    "off_carriageway": 0.0585
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9911,
+    "off_carriageway": 0.0007
+   },
+   "new": {
+    "carriageway_recall": 0.9911,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082845165",
-   "dp": 0.7775,
-   "vistas": 0.7606
+   "dp": {
+    "carriageway_recall": 0.8979,
+    "off_carriageway": 0.0697
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9888,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9888,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082845534",
-   "dp": 0.8417,
-   "vistas": 0.772
+   "dp": {
+    "carriageway_recall": 0.8869,
+    "off_carriageway": 0.0745
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9836,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9836,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082845902",
-   "dp": 0.8332,
-   "vistas": 0.7485
+   "dp": {
+    "carriageway_recall": 0.8963,
+    "off_carriageway": 0.0772
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9814,
+    "off_carriageway": 0.0003
+   },
+   "new": {
+    "carriageway_recall": 0.9814,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082846281",
-   "dp": 0.7705,
-   "vistas": 0.6978
+   "dp": {
+    "carriageway_recall": 0.893,
+    "off_carriageway": 0.0836
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9781,
+    "off_carriageway": 0.002
+   },
+   "new": {
+    "carriageway_recall": 0.9781,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082846661",
-   "dp": 0.6436,
-   "vistas": 0.6677
+   "dp": {
+    "carriageway_recall": 0.9548,
+    "off_carriageway": 0.0693
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9724,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9724,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082847014",
-   "dp": 0.561,
-   "vistas": 0.5969
+   "dp": {
+    "carriageway_recall": 0.908,
+    "off_carriageway": 0.0986
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9752,
+    "off_carriageway": 0.0004
+   },
+   "new": {
+    "carriageway_recall": 0.9752,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082847367",
-   "dp": 0.5556,
-   "vistas": 0.5348
+   "dp": {
+    "carriageway_recall": 0.9648,
+    "off_carriageway": 0.127
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9773,
+    "off_carriageway": 0.0007
+   },
+   "new": {
+    "carriageway_recall": 0.9773,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082847707",
-   "dp": 0.5287,
-   "vistas": 0.4864
+   "dp": {
+    "carriageway_recall": 0.914,
+    "off_carriageway": 0.1817
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.991,
+    "off_carriageway": 0.0034
+   },
+   "new": {
+    "carriageway_recall": 0.991,
+    "off_carriageway": 0.0035
+   }
   },
   {
    "pano": "260116_082848035",
-   "dp": 0.4228,
-   "vistas": 0.4514
+   "dp": {
+    "carriageway_recall": 0.8303,
+    "off_carriageway": 0.0829
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9914,
+    "off_carriageway": 0.0119
+   },
+   "new": {
+    "carriageway_recall": 0.9914,
+    "off_carriageway": 0.0041
+   }
   },
   {
    "pano": "260116_082848352",
-   "dp": 0.5348,
-   "vistas": 0.4386
+   "dp": {
+    "carriageway_recall": 0.9057,
+    "off_carriageway": 0.2658
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.99,
+    "off_carriageway": 0.0329
+   },
+   "new": {
+    "carriageway_recall": 0.99,
+    "off_carriageway": 0.0038
+   }
   },
   {
    "pano": "260116_082848669",
-   "dp": 0.5459,
-   "vistas": 0.4397
+   "dp": {
+    "carriageway_recall": 0.8231,
+    "off_carriageway": 0.3493
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9919,
+    "off_carriageway": 0.0534
+   },
+   "new": {
+    "carriageway_recall": 0.9919,
+    "off_carriageway": 0.0028
+   }
   },
   {
    "pano": "260116_082848986",
-   "dp": 0.5187,
-   "vistas": 0.4427
+   "dp": {
+    "carriageway_recall": 0.8395,
+    "off_carriageway": 0.3257
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9879,
+    "off_carriageway": 0.0926
+   },
+   "new": {
+    "carriageway_recall": 0.9879,
+    "off_carriageway": 0.0101
+   }
   },
   {
    "pano": "260116_082849303",
-   "dp": 0.4273,
-   "vistas": 0.4583
+   "dp": {
+    "carriageway_recall": 0.8166,
+    "off_carriageway": 0.2528
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9817,
+    "off_carriageway": 0.1402
+   },
+   "new": {
+    "carriageway_recall": 0.9817,
+    "off_carriageway": 0.0028
+   }
   },
   {
    "pano": "260116_082849608",
-   "dp": 0.4272,
-   "vistas": 0.4861
+   "dp": {
+    "carriageway_recall": 0.7972,
+    "off_carriageway": 0.2471
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9902,
+    "off_carriageway": 0.1697
+   },
+   "new": {
+    "carriageway_recall": 0.9902,
+    "off_carriageway": 0.0014
+   }
   },
   {
    "pano": "260116_082849914",
-   "dp": 0.4188,
-   "vistas": 0.5021
+   "dp": {
+    "carriageway_recall": 0.9173,
+    "off_carriageway": 0.0923
+   },
+   "old_vistas": {
+    "carriageway_recall": 1.0,
+    "off_carriageway": 0.1624
+   },
+   "new": {
+    "carriageway_recall": 1.0,
+    "off_carriageway": 0.003
+   }
   },
   {
    "pano": "260116_082850219",
-   "dp": 0.3975,
-   "vistas": 0.4872
+   "dp": {
+    "carriageway_recall": 0.8467,
+    "off_carriageway": 0.0846
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9989,
+    "off_carriageway": 0.1003
+   },
+   "new": {
+    "carriageway_recall": 0.9989,
+    "off_carriageway": 0.0482
+   }
   },
   {
    "pano": "260116_082850525",
-   "dp": 0.4555,
-   "vistas": 0.4742
+   "dp": {
+    "carriageway_recall": 0.9324,
+    "off_carriageway": 0.0787
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9996,
+    "off_carriageway": 0.0367
+   },
+   "new": {
+    "carriageway_recall": 0.9996,
+    "off_carriageway": 0.0278
+   }
   },
   {
    "pano": "260116_082850830",
-   "dp": 0.44,
-   "vistas": 0.4927
+   "dp": {
+    "carriageway_recall": 0.9315,
+    "off_carriageway": 0.0339
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9986,
+    "off_carriageway": 0.0152
+   },
+   "new": {
+    "carriageway_recall": 0.9986,
+    "off_carriageway": 0.014
+   }
   },
   {
    "pano": "260116_082851135",
-   "dp": 0.503,
-   "vistas": 0.5173
+   "dp": {
+    "carriageway_recall": 0.9363,
+    "off_carriageway": 0.0562
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9878,
+    "off_carriageway": 0.0093
+   },
+   "new": {
+    "carriageway_recall": 0.9878,
+    "off_carriageway": 0.0067
+   }
   },
   {
    "pano": "260116_082851440",
-   "dp": 0.5998,
-   "vistas": 0.584
+   "dp": {
+    "carriageway_recall": 0.8875,
+    "off_carriageway": 0.1995
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9892,
+    "off_carriageway": 0.034
+   },
+   "new": {
+    "carriageway_recall": 0.9892,
+    "off_carriageway": 0.003
+   }
   },
   {
    "pano": "260116_082851745",
-   "dp": 0.587,
-   "vistas": 0.624
+   "dp": {
+    "carriageway_recall": 0.8762,
+    "off_carriageway": 0.1581
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9902,
+    "off_carriageway": 0.0037
+   },
+   "new": {
+    "carriageway_recall": 0.9899,
+    "off_carriageway": 0.002
+   }
   },
   {
    "pano": "260116_082852051",
-   "dp": 0.5886,
-   "vistas": 0.6856
+   "dp": {
+    "carriageway_recall": 0.8684,
+    "off_carriageway": 0.1137
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9906,
+    "off_carriageway": 0.0051
+   },
+   "new": {
+    "carriageway_recall": 0.9902,
+    "off_carriageway": 0.0024
+   }
   },
   {
    "pano": "260116_082852356",
-   "dp": 0.6577,
-   "vistas": 0.7343
+   "dp": {
+    "carriageway_recall": 0.8496,
+    "off_carriageway": 0.0473
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9858,
+    "off_carriageway": 0.0045
+   },
+   "new": {
+    "carriageway_recall": 0.9858,
+    "off_carriageway": 0.0024
+   }
   },
   {
    "pano": "260116_082852661",
-   "dp": 0.5554,
-   "vistas": 0.7451
+   "dp": {
+    "carriageway_recall": 0.8808,
+    "off_carriageway": 0.0335
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9792,
+    "off_carriageway": 0.0056
+   },
+   "new": {
+    "carriageway_recall": 0.9792,
+    "off_carriageway": 0.0025
+   }
   },
   {
    "pano": "260116_082852967",
-   "dp": 0.6405,
-   "vistas": 0.7539
+   "dp": {
+    "carriageway_recall": 0.9607,
+    "off_carriageway": 0.0229
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9792,
+    "off_carriageway": 0.0115
+   },
+   "new": {
+    "carriageway_recall": 0.9792,
+    "off_carriageway": 0.0021
+   }
   },
   {
    "pano": "260116_082853272",
-   "dp": 0.8217,
-   "vistas": 0.7318
+   "dp": {
+    "carriageway_recall": 0.8755,
+    "off_carriageway": 0.1968
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9763,
+    "off_carriageway": 0.0064
+   },
+   "new": {
+    "carriageway_recall": 0.976,
+    "off_carriageway": 0.0028
+   }
   },
   {
    "pano": "260116_082853566",
-   "dp": 0.8239,
-   "vistas": 0.7204
+   "dp": {
+    "carriageway_recall": 0.8707,
+    "off_carriageway": 0.2226
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9785,
+    "off_carriageway": 0.0029
+   },
+   "new": {
+    "carriageway_recall": 0.9785,
+    "off_carriageway": 0.0029
+   }
   },
   {
    "pano": "260116_082853861",
-   "dp": 0.6536,
-   "vistas": 0.7001
+   "dp": {
+    "carriageway_recall": 0.8546,
+    "off_carriageway": 0.0662
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9818,
+    "off_carriageway": 0.0071
+   },
+   "new": {
+    "carriageway_recall": 0.9818,
+    "off_carriageway": 0.0022
+   }
   },
   {
    "pano": "260116_082854155",
-   "dp": 0.6405,
-   "vistas": 0.6616
+   "dp": {
+    "carriageway_recall": 0.8941,
+    "off_carriageway": 0.0667
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9782,
+    "off_carriageway": 0.0007
+   },
+   "new": {
+    "carriageway_recall": 0.9782,
+    "off_carriageway": 0.0007
+   }
   },
   {
    "pano": "260116_082854449",
-   "dp": 0.5969,
-   "vistas": 0.6449
+   "dp": {
+    "carriageway_recall": 0.9432,
+    "off_carriageway": 0.0465
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9754,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9754,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082854734",
-   "dp": 0.6639,
-   "vistas": 0.6383
+   "dp": {
+    "carriageway_recall": 0.9377,
+    "off_carriageway": 0.1694
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9758,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9758,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082855018",
-   "dp": 0.8704,
-   "vistas": 0.6279
+   "dp": {
+    "carriageway_recall": 0.9483,
+    "off_carriageway": 0.2803
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9756,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9756,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082855303",
-   "dp": 0.7811,
-   "vistas": 0.6183
+   "dp": {
+    "carriageway_recall": 0.9456,
+    "off_carriageway": 0.2108
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9728,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9728,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082855587",
-   "dp": 0.7812,
-   "vistas": 0.6101
+   "dp": {
+    "carriageway_recall": 0.9451,
+    "off_carriageway": 0.2183
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9749,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.976,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082855871",
-   "dp": 0.8721,
-   "vistas": 0.6099
+   "dp": {
+    "carriageway_recall": 0.9441,
+    "off_carriageway": 0.3048
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9673,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9695,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082856146",
-   "dp": 0.7806,
-   "vistas": 0.631
+   "dp": {
+    "carriageway_recall": 0.9484,
+    "off_carriageway": 0.1966
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9713,
+    "off_carriageway": 0.0044
+   },
+   "new": {
+    "carriageway_recall": 0.9742,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082856420",
-   "dp": 0.7792,
-   "vistas": 0.6485
+   "dp": {
+    "carriageway_recall": 0.9449,
+    "off_carriageway": 0.1835
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9812,
+    "off_carriageway": 0.0033
+   },
+   "new": {
+    "carriageway_recall": 0.9819,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082856695",
-   "dp": 0.8073,
-   "vistas": 0.6575
+   "dp": {
+    "carriageway_recall": 0.9436,
+    "off_carriageway": 0.1979
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9761,
+    "off_carriageway": 0.0015
+   },
+   "new": {
+    "carriageway_recall": 0.9761,
+    "off_carriageway": 0.0018
+   }
   },
   {
    "pano": "260116_082856969",
-   "dp": 0.8557,
-   "vistas": 0.6628
+   "dp": {
+    "carriageway_recall": 0.95,
+    "off_carriageway": 0.2221
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9659,
+    "off_carriageway": 0.0029
+   },
+   "new": {
+    "carriageway_recall": 0.9659,
+    "off_carriageway": 0.0004
+   }
   },
   {
    "pano": "260116_082857244",
-   "dp": 0.8665,
-   "vistas": 0.678
+   "dp": {
+    "carriageway_recall": 0.9393,
+    "off_carriageway": 0.2256
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9678,
+    "off_carriageway": 0.0022
+   },
+   "new": {
+    "carriageway_recall": 0.9678,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082857518",
-   "dp": 0.8928,
-   "vistas": 0.6893
+   "dp": {
+    "carriageway_recall": 0.9488,
+    "off_carriageway": 0.2259
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9661,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9661,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082857793",
-   "dp": 0.8966,
-   "vistas": 0.6955
+   "dp": {
+    "carriageway_recall": 0.9562,
+    "off_carriageway": 0.2113
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9653,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9653,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082858067",
-   "dp": 0.8704,
-   "vistas": 0.7152
+   "dp": {
+    "carriageway_recall": 0.9364,
+    "off_carriageway": 0.193
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9646,
+    "off_carriageway": 0.0088
+   },
+   "new": {
+    "carriageway_recall": 0.965,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082858342",
-   "dp": 0.8616,
-   "vistas": 0.7719
+   "dp": {
+    "carriageway_recall": 0.9346,
+    "off_carriageway": 0.1723
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9673,
+    "off_carriageway": 0.0528
+   },
+   "new": {
+    "carriageway_recall": 0.9673,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082858616",
-   "dp": 0.8486,
-   "vistas": 0.833
+   "dp": {
+    "carriageway_recall": 0.9284,
+    "off_carriageway": 0.1388
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9685,
+    "off_carriageway": 0.0859
+   },
+   "new": {
+    "carriageway_recall": 0.9685,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082858880",
-   "dp": 0.8585,
-   "vistas": 0.8255
+   "dp": {
+    "carriageway_recall": 0.9277,
+    "off_carriageway": 0.1125
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9672,
+    "off_carriageway": 0.0457
+   },
+   "new": {
+    "carriageway_recall": 0.9672,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082859143",
-   "dp": 0.8575,
-   "vistas": 0.7805
+   "dp": {
+    "carriageway_recall": 0.9375,
+    "off_carriageway": 0.091
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9611,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9607,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082859407",
-   "dp": 0.8664,
-   "vistas": 0.852
+   "dp": {
+    "carriageway_recall": 0.9425,
+    "off_carriageway": 0.0933
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9761,
+    "off_carriageway": 0.0407
+   },
+   "new": {
+    "carriageway_recall": 0.9761,
+    "off_carriageway": 0.0085
+   }
   },
   {
    "pano": "260116_082859670",
-   "dp": 0.8838,
-   "vistas": 0.8121
+   "dp": {
+    "carriageway_recall": 0.9395,
+    "off_carriageway": 0.1053
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9757,
+    "off_carriageway": 0.0144
+   },
+   "new": {
+    "carriageway_recall": 0.9757,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082859934",
-   "dp": 0.8853,
-   "vistas": 0.8203
+   "dp": {
+    "carriageway_recall": 0.9425,
+    "off_carriageway": 0.1195
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9803,
+    "off_carriageway": 0.044
+   },
+   "new": {
+    "carriageway_recall": 0.9803,
+    "off_carriageway": 0.0369
+   }
   },
   {
    "pano": "260116_082900197",
-   "dp": 0.8737,
-   "vistas": 0.8165
+   "dp": {
+    "carriageway_recall": 0.9493,
+    "off_carriageway": 0.1287
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9671,
+    "off_carriageway": 0.0645
+   },
+   "new": {
+    "carriageway_recall": 0.9635,
+    "off_carriageway": 0.0141
+   }
   },
   {
    "pano": "260116_082900461",
-   "dp": 0.8244,
-   "vistas": 0.7542
+   "dp": {
+    "carriageway_recall": 0.9507,
+    "off_carriageway": 0.0753
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9677,
+    "off_carriageway": 0.0004
+   },
+   "new": {
+    "carriageway_recall": 0.9674,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082900724",
-   "dp": 0.8732,
-   "vistas": 0.8156
+   "dp": {
+    "carriageway_recall": 0.9549,
+    "off_carriageway": 0.1247
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9702,
+    "off_carriageway": 0.0656
+   },
+   "new": {
+    "carriageway_recall": 0.9702,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082900988",
-   "dp": 0.8939,
-   "vistas": 0.7902
+   "dp": {
+    "carriageway_recall": 0.9493,
+    "off_carriageway": 0.1267
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9779,
+    "off_carriageway": 0.0011
+   },
+   "new": {
+    "carriageway_recall": 0.9779,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082901251",
-   "dp": 0.9068,
-   "vistas": 0.7555
+   "dp": {
+    "carriageway_recall": 0.948,
+    "off_carriageway": 0.155
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9682,
+    "off_carriageway": 0.0
+   },
+   "new": {
+    "carriageway_recall": 0.9639,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082901515",
-   "dp": 0.9106,
-   "vistas": 0.7415
+   "dp": {
+    "carriageway_recall": 0.9473,
+    "off_carriageway": 0.1813
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9642,
+    "off_carriageway": 0.0098
+   },
+   "new": {
+    "carriageway_recall": 0.9599,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082901778",
-   "dp": 0.8633,
-   "vistas": 0.7204
+   "dp": {
+    "carriageway_recall": 0.8703,
+    "off_carriageway": 0.2177
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9737,
+    "off_carriageway": 0.0018
+   },
+   "new": {
+    "carriageway_recall": 0.9737,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082902042",
-   "dp": 0.8469,
-   "vistas": 0.6881
+   "dp": {
+    "carriageway_recall": 0.8548,
+    "off_carriageway": 0.2448
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9597,
+    "off_carriageway": 0.0018
+   },
+   "new": {
+    "carriageway_recall": 0.9597,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082902305",
-   "dp": 0.9198,
-   "vistas": 0.6996
+   "dp": {
+    "carriageway_recall": 0.9532,
+    "off_carriageway": 0.2443
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9661,
+    "off_carriageway": 0.0234
+   },
+   "new": {
+    "carriageway_recall": 0.9661,
+    "off_carriageway": 0.0004
+   }
   },
   {
    "pano": "260116_082902569",
-   "dp": 0.9259,
-   "vistas": 0.7334
+   "dp": {
+    "carriageway_recall": 0.9595,
+    "off_carriageway": 0.2557
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9693,
+    "off_carriageway": 0.0633
+   },
+   "new": {
+    "carriageway_recall": 0.9689,
+    "off_carriageway": 0.0102
+   }
   },
   {
    "pano": "260116_082902832",
-   "dp": 0.9305,
-   "vistas": 0.7368
+   "dp": {
+    "carriageway_recall": 0.9634,
+    "off_carriageway": 0.2633
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9688,
+    "off_carriageway": 0.0755
+   },
+   "new": {
+    "carriageway_recall": 0.9688,
+    "off_carriageway": 0.0296
+   }
   },
   {
    "pano": "260116_082903096",
-   "dp": 0.9329,
-   "vistas": 0.7251
+   "dp": {
+    "carriageway_recall": 0.9546,
+    "off_carriageway": 0.2647
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9676,
+    "off_carriageway": 0.0602
+   },
+   "new": {
+    "carriageway_recall": 0.9676,
+    "off_carriageway": 0.0216
+   }
   },
   {
    "pano": "260116_082903359",
-   "dp": 0.9066,
-   "vistas": 0.7211
+   "dp": {
+    "carriageway_recall": 0.948,
+    "off_carriageway": 0.2621
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9633,
+    "off_carriageway": 0.0719
+   },
+   "new": {
+    "carriageway_recall": 0.9633,
+    "off_carriageway": 0.0144
+   }
   },
   {
    "pano": "260116_082903623",
-   "dp": 0.9018,
-   "vistas": 0.7181
+   "dp": {
+    "carriageway_recall": 0.9413,
+    "off_carriageway": 0.269
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9583,
+    "off_carriageway": 0.0872
+   },
+   "new": {
+    "carriageway_recall": 0.9583,
+    "off_carriageway": 0.0083
+   }
   },
   {
    "pano": "260116_082903886",
-   "dp": 0.8825,
-   "vistas": 0.7223
+   "dp": {
+    "carriageway_recall": 0.9443,
+    "off_carriageway": 0.2652
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9573,
+    "off_carriageway": 0.109
+   },
+   "new": {
+    "carriageway_recall": 0.9573,
+    "off_carriageway": 0.0054
+   }
   },
   {
    "pano": "260116_082904150",
-   "dp": 0.8683,
-   "vistas": 0.7298
+   "dp": {
+    "carriageway_recall": 0.9419,
+    "off_carriageway": 0.2659
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9549,
+    "off_carriageway": 0.1324
+   },
+   "new": {
+    "carriageway_recall": 0.9549,
+    "off_carriageway": 0.0236
+   }
   },
   {
    "pano": "260116_082904413",
-   "dp": 0.8312,
-   "vistas": 0.737
+   "dp": {
+    "carriageway_recall": 0.9405,
+    "off_carriageway": 0.2483
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9603,
+    "off_carriageway": 0.1378
+   },
+   "new": {
+    "carriageway_recall": 0.9603,
+    "off_carriageway": 0.0302
+   }
   },
   {
    "pano": "260116_082904677",
-   "dp": 0.7496,
-   "vistas": 0.7347
+   "dp": {
+    "carriageway_recall": 0.8724,
+    "off_carriageway": 0.2328
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9565,
+    "off_carriageway": 0.1363
+   },
+   "new": {
+    "carriageway_recall": 0.9565,
+    "off_carriageway": 0.016
+   }
   },
   {
    "pano": "260116_082904940",
-   "dp": 0.7388,
-   "vistas": 0.7355
+   "dp": {
+    "carriageway_recall": 0.8725,
+    "off_carriageway": 0.2235
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9618,
+    "off_carriageway": 0.133
+   },
+   "new": {
+    "carriageway_recall": 0.9618,
+    "off_carriageway": 0.026
+   }
   },
   {
    "pano": "260116_082905204",
-   "dp": 0.6982,
-   "vistas": 0.6833
+   "dp": {
+    "carriageway_recall": 0.829,
+    "off_carriageway": 0.2087
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9594,
+    "off_carriageway": 0.0761
+   },
+   "new": {
+    "carriageway_recall": 0.9594,
+    "off_carriageway": 0.0248
+   }
   },
   {
    "pano": "260116_082905467",
-   "dp": 0.7216,
-   "vistas": 0.7413
+   "dp": {
+    "carriageway_recall": 0.8399,
+    "off_carriageway": 0.2193
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9556,
+    "off_carriageway": 0.133
+   },
+   "new": {
+    "carriageway_recall": 0.9556,
+    "off_carriageway": 0.0179
+   }
   },
   {
    "pano": "260116_082905731",
-   "dp": 0.7437,
-   "vistas": 0.6207
+   "dp": {
+    "carriageway_recall": 0.8917,
+    "off_carriageway": 0.1839
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9475,
+    "off_carriageway": 0.0029
+   },
+   "new": {
+    "carriageway_recall": 0.9535,
+    "off_carriageway": 0.0307
+   }
   },
   {
    "pano": "260116_082905994",
-   "dp": 0.5464,
-   "vistas": 0.6229
+   "dp": {
+    "carriageway_recall": 0.8514,
+    "off_carriageway": 0.0
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9403,
+    "off_carriageway": 0.0051
+   },
+   "new": {
+    "carriageway_recall": 0.9406,
+    "off_carriageway": 0.01
+   }
   },
   {
    "pano": "260116_082906258",
-   "dp": 0.5554,
-   "vistas": 0.6238
+   "dp": {
+    "carriageway_recall": 0.8563,
+    "off_carriageway": 0.0008
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9377,
+    "off_carriageway": 0.0076
+   },
+   "new": {
+    "carriageway_recall": 0.9377,
+    "off_carriageway": 0.0076
+   }
   },
   {
    "pano": "260116_082906521",
-   "dp": 0.5582,
-   "vistas": 0.6284
+   "dp": {
+    "carriageway_recall": 0.8582,
+    "off_carriageway": 0.0012
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9423,
+    "off_carriageway": 0.0089
+   },
+   "new": {
+    "carriageway_recall": 0.9423,
+    "off_carriageway": 0.0089
+   }
   },
   {
    "pano": "260116_082906785",
-   "dp": 0.6619,
-   "vistas": 0.6354
+   "dp": {
+    "carriageway_recall": 0.9217,
+    "off_carriageway": 0.0514
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9496,
+    "off_carriageway": 0.0084
+   },
+   "new": {
+    "carriageway_recall": 0.9496,
+    "off_carriageway": 0.0084
+   }
   },
   {
    "pano": "260116_082907048",
-   "dp": 0.6035,
-   "vistas": 0.6348
+   "dp": {
+    "carriageway_recall": 0.9185,
+    "off_carriageway": 0.0015
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9502,
+    "off_carriageway": 0.0084
+   },
+   "new": {
+    "carriageway_recall": 0.9499,
+    "off_carriageway": 0.0084
+   }
   },
   {
    "pano": "260116_082907312",
-   "dp": 0.5893,
-   "vistas": 0.6235
+   "dp": {
+    "carriageway_recall": 0.7983,
+    "off_carriageway": 0.1119
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9547,
+    "off_carriageway": 0.011
+   },
+   "new": {
+    "carriageway_recall": 0.9547,
+    "off_carriageway": 0.0083
+   }
   },
   {
    "pano": "260116_082907576",
-   "dp": 0.4921,
-   "vistas": 0.5983
+   "dp": {
+    "carriageway_recall": 0.8367,
+    "off_carriageway": 0.1414
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9522,
+    "off_carriageway": 0.0083
+   },
+   "new": {
+    "carriageway_recall": 0.9515,
+    "off_carriageway": 0.0083
+   }
   },
   {
    "pano": "260116_082907839",
-   "dp": 0.5357,
-   "vistas": 0.5791
+   "dp": {
+    "carriageway_recall": 0.8598,
+    "off_carriageway": 0.1474
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9551,
+    "off_carriageway": 0.0082
+   },
+   "new": {
+    "carriageway_recall": 0.9544,
+    "off_carriageway": 0.0082
+   }
   },
   {
    "pano": "260116_082908103",
-   "dp": 0.5323,
-   "vistas": 0.5534
+   "dp": {
+    "carriageway_recall": 0.8466,
+    "off_carriageway": 0.0956
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9573,
+    "off_carriageway": 0.0104
+   },
+   "new": {
+    "carriageway_recall": 0.9566,
+    "off_carriageway": 0.0104
+   }
   },
   {
    "pano": "260116_082908366",
-   "dp": 0.5746,
-   "vistas": 0.5359
+   "dp": {
+    "carriageway_recall": 0.8624,
+    "off_carriageway": 0.171
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9576,
+    "off_carriageway": 0.0218
+   },
+   "new": {
+    "carriageway_recall": 0.9576,
+    "off_carriageway": 0.0218
+   }
   },
   {
    "pano": "260116_082908630",
-   "dp": 0.5603,
-   "vistas": 0.537
+   "dp": {
+    "carriageway_recall": 0.896,
+    "off_carriageway": 0.1604
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9611,
+    "off_carriageway": 0.0469
+   },
+   "new": {
+    "carriageway_recall": 0.9604,
+    "off_carriageway": 0.0471
+   }
   },
   {
    "pano": "260116_082908893",
-   "dp": 0.5052,
-   "vistas": 0.5614
+   "dp": {
+    "carriageway_recall": 0.8899,
+    "off_carriageway": 0.1
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9677,
+    "off_carriageway": 0.0963
+   },
+   "new": {
+    "carriageway_recall": 0.9669,
+    "off_carriageway": 0.0952
+   }
   },
   {
    "pano": "260116_082909157",
-   "dp": 0.5546,
-   "vistas": 0.5617
+   "dp": {
+    "carriageway_recall": 0.8949,
+    "off_carriageway": 0.2095
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9703,
+    "off_carriageway": 0.1163
+   },
+   "new": {
+    "carriageway_recall": 0.971,
+    "off_carriageway": 0.1271
+   }
   },
   {
    "pano": "260116_082909421",
-   "dp": 0.4961,
-   "vistas": 0.5518
+   "dp": {
+    "carriageway_recall": 0.9167,
+    "off_carriageway": 0.1519
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9685,
+    "off_carriageway": 0.124
+   },
+   "new": {
+    "carriageway_recall": 0.9653,
+    "off_carriageway": 0.0901
+   }
   },
   {
    "pano": "260116_082909684",
-   "dp": 0.4975,
-   "vistas": 0.5755
+   "dp": {
+    "carriageway_recall": 0.8973,
+    "off_carriageway": 0.1744
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9712,
+    "off_carriageway": 0.1721
+   },
+   "new": {
+    "carriageway_recall": 0.9733,
+    "off_carriageway": 0.1117
+   }
   },
   {
    "pano": "260116_082909948",
-   "dp": 0.5574,
-   "vistas": 0.6377
+   "dp": {
+    "carriageway_recall": 0.8941,
+    "off_carriageway": 0.2018
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9687,
+    "off_carriageway": 0.2321
+   },
+   "new": {
+    "carriageway_recall": 0.9687,
+    "off_carriageway": 0.0177
+   }
   },
   {
    "pano": "260116_082910213",
-   "dp": 0.5538,
-   "vistas": 0.6051
+   "dp": {
+    "carriageway_recall": 0.8904,
+    "off_carriageway": 0.2041
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9736,
+    "off_carriageway": 0.187
+   },
+   "new": {
+    "carriageway_recall": 0.9736,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082910476",
-   "dp": 0.6019,
-   "vistas": 0.5937
+   "dp": {
+    "carriageway_recall": 0.9007,
+    "off_carriageway": 0.2383
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.981,
+    "off_carriageway": 0.1553
+   },
+   "new": {
+    "carriageway_recall": 0.981,
+    "off_carriageway": 0.0528
+   }
   },
   {
    "pano": "260116_082910740",
-   "dp": 0.6104,
-   "vistas": 0.6028
+   "dp": {
+    "carriageway_recall": 0.9036,
+    "off_carriageway": 0.2513
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9784,
+    "off_carriageway": 0.1572
+   },
+   "new": {
+    "carriageway_recall": 0.9784,
+    "off_carriageway": 0.0
+   }
   },
   {
    "pano": "260116_082911003",
-   "dp": 0.632,
-   "vistas": 0.6271
+   "dp": {
+    "carriageway_recall": 0.9673,
+    "off_carriageway": 0.1941
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9734,
+    "off_carriageway": 0.1698
+   },
+   "new": {
+    "carriageway_recall": 0.9734,
+    "off_carriageway": 0.0738
+   }
   },
   {
    "pano": "260116_082911267",
-   "dp": 0.6478,
-   "vistas": 0.6199
+   "dp": {
+    "carriageway_recall": 0.9575,
+    "off_carriageway": 0.1831
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9752,
+    "off_carriageway": 0.1359
+   },
+   "new": {
+    "carriageway_recall": 0.9816,
+    "off_carriageway": 0.0006
+   }
   },
   {
    "pano": "260116_082911530",
-   "dp": 0.659,
-   "vistas": 0.7464
+   "dp": {
+    "carriageway_recall": 0.8973,
+    "off_carriageway": 0.1984
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9795,
+    "off_carriageway": 0.2103
+   },
+   "new": {
+    "carriageway_recall": 0.9824,
+    "off_carriageway": 0.0907
+   }
   },
   {
    "pano": "260116_082911794",
-   "dp": 0.7347,
-   "vistas": 0.7725
+   "dp": {
+    "carriageway_recall": 0.9557,
+    "off_carriageway": 0.1982
+   },
+   "old_vistas": {
+    "carriageway_recall": 0.9788,
+    "off_carriageway": 0.2175
+   },
+   "new": {
+    "carriageway_recall": 0.9788,
+    "off_carriageway": 0.0725
+   }
   }
  ]
 }

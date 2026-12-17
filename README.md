@@ -199,6 +199,10 @@ bash scripts/run_section_final.sh
 | Validation against the LiDAR damages: precision, recall, F1, AP / mAP, chance level | `scripts/validate_section.py` | `validation.json` |
 | Other PCI figure styles | `scripts/pci_styles.py` | `figures/pci_options/` |
 | Severity of every AI crack from the AI workflow only (crack opening in the full-resolution panoramas + the detector's alligator class, ASTM D6433 rules, medium by default) | `scripts/crack_severity.py` | `damages/ai/crack_severity.json` |
+| Road masks: Mask2Former (Vistas) + the parked-car rule of damage_pipeline.py + curb line carried across gaps, road connected to the van | `scripts/road_mask_vistas.py` | `<stem>_road.png` (255 road / 0 not / 128 unseen) |
+| Road mask scored on the rated carriageway (expert's sample units): carriageway covered, road put on sidewalk / parking | `scripts/eval_carriageway.py` | `carriageway_scores.json`, comparison figures |
+| Every crack line cut to the road point by point in its own panorama; potholes / manholes checked on the road masks | `panodamage/roadclip.py` (used by `scripts/export_dp_damages.py --camera-height`) | `damages/export_summary.json` (`road_clip`) |
+| The final damages drawn on every panorama (not road greyed out) | `scripts/draw_final_panos.py` | `panoramas/*.jpg`, `panoramas/index.json` |
 
 **Cracks.** Every crack type (alligator, longitudinal, transverse) is one class on the maps, in the counts and in the
 PCI, as in LiDAR360 v8 (all cracks stored as "Crack", only the severity matters). In the PCI each crack is rated by
