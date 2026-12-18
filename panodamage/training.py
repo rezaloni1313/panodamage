@@ -273,7 +273,10 @@ def build_verifier_samples(
     positive_jitter_copies: int = 1,
     max_tiles: Optional[int] = None,
     seed: int = 0,
+    featurize=None,
 ):
+    """Verifier samples of one split. ``featurize(img, boxes) -> (N, D)`` replaces the hand-crafted features
+    (e.g. the DINOv2 embeddings of ``deep_verifier``); the samples themselves do not change."""
     from .features import extract_features
     from .tiling import Tile
 
@@ -292,18 +295,22 @@ def build_verifier_samples(
             sizes.extend((b[:, 2:] - b[:, :2]).tolist())
     rel_sizes = np.array(sizes).reshape(-1, 2)
 
+    if featurize is None:  # hand-crafted features of the classical verifier
+        def featurize(img, boxes):
+            return [extract_features(img, b, crop_size, context) for b in boxes]
+
     for p in _progress(files, desc=f"verifier features ({split})"):
         img = imread(p)
         h, w = img.shape[:2]
         gt, gcls = _read_tile_boxes(dataset_dir / "labels" / split / f"{p.stem}.txt", w, h)
+        boxes: List = []
         for b, c in zip(gt, gcls):
             for k in range(1 + positive_jitter_copies):
-                box = b if k == 0 else _jitter_box(b, rng)
-                X.append(extract_features(img, box, crop_size, context))
+                boxes.append(b if k == 0 else _jitter_box(b, rng))
                 y.append(c + 1)
                 kinds.append("gt")
         for box in _random_background_boxes(gt, rel_sizes * [w, h], w, h, negatives_per_tile, rng):
-            X.append(extract_features(img, box, crop_size, context))
+            boxes.append(box)
             y.append(0)
             kinds.append("random_bg")
         if detector is not None:  # hard negatives / confusions mined from the detector itself
@@ -311,13 +318,15 @@ def build_verifier_samples(
                 ious = np.array([wrap_iou(d.box, g) for g in gt]) if len(gt) else np.zeros(0)
                 if len(ious) and ious.max() >= 0.5:
                     if gcls[ious.argmax()] != d.cls_id:
-                        X.append(extract_features(img, d.box, crop_size, context))
+                        boxes.append(d.box)
                         y.append(int(gcls[ious.argmax()]) + 1)
                         kinds.append("confusion")
                 elif not len(ious) or ious.max() < 0.2:
-                    X.append(extract_features(img, d.box, crop_size, context))
+                    boxes.append(d.box)
                     y.append(0)
                     kinds.append("hard_negative")
+        if boxes:  # one call per tile: a deep featurizer embeds the whole batch at once
+            X.extend(featurize(img, boxes))
     return np.array(X), np.array(y), kinds
 
 

@@ -72,7 +72,15 @@ class DetectorConfig:
 @dataclass
 class VerifierConfig:
     enabled: bool = True
+    # hgb = hand-crafted features (model), dino = DINOv2 features (model), vlm = vision-language model (vlm_model),
+    # hgb+dino = mean of the probabilities of both (model + dino_model)
+    kind: str = "hgb"
     model: str = "models/verifier.joblib"
+    dino_model: str = "models/rdd2022_dino_verifier.joblib"  # used by kind hgb+dino
+    dino_share: float = 0.5  # hgb+dino: p = (1 - dino_share) * p_hgb + dino_share * p_dino
+    vlm_model: str = "Qwen/Qwen2.5-VL-3B-Instruct"  # Hugging Face id or local folder
+    vlm_batch: int = 8
+    vlm_context: float = 0.3  # crop padding for the VLM (more road around the box than the HGB crop)
     weight: float = 0.35  # fused = (1 - weight) * detector + weight * verifier
     reject_background_prob: float = 0.85
     crop_size: int = 96

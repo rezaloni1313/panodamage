@@ -101,7 +101,29 @@ class DamagePipeline:
 
             detector = YoloDetector(cfg.detector, num_classes=len(cfg.classes))
         self.detector = detector
-        if verifier is None and cfg.verifier.enabled:
+        if verifier is None and cfg.verifier.enabled and cfg.verifier.kind == "vlm":
+            from .vlm_verifier import VlmVerifier
+
+            dev = str(cfg.detector.device)
+            dev = "cpu" if dev == "cpu" else f"cuda:{dev.split(',')[0]}" if dev[:1].isdigit() else "cuda"
+            verifier = VlmVerifier(cfg.class_names, [c.type for c in cfg.classes], cfg.verifier.vlm_model,
+                                   device=dev, batch=cfg.verifier.vlm_batch, context=cfg.verifier.vlm_context)
+        elif verifier is None and cfg.verifier.enabled and cfg.verifier.kind in ("dino", "hgb+dino"):
+            from .deep_verifier import DeepVerifier
+
+            dev = str(cfg.detector.device)
+            dev = "cpu" if dev == "cpu" else f"cuda:{dev.split(',')[0]}" if dev[:1].isdigit() else "cuda"
+            if cfg.verifier.kind == "dino":
+                verifier = DeepVerifier.load(cfg.verifier.model, expected_classes=cfg.class_names, device=dev)
+            else:
+                from .verifier import AverageVerifier, Verifier
+
+                s = cfg.verifier.dino_share
+                verifier = AverageVerifier(
+                    [Verifier.load(cfg.verifier.model, expected_classes=cfg.class_names),
+                     DeepVerifier.load(cfg.verifier.dino_model, expected_classes=cfg.class_names, device=dev)],
+                    [1 - s, s])
+        elif verifier is None and cfg.verifier.enabled:
             if Path(cfg.verifier.model).exists():
                 from .verifier import Verifier
 

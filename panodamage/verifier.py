@@ -109,3 +109,19 @@ class Verifier:
         labels: List[int] = list(self.model.classes_)
         full[:, labels] = proba
         return full
+
+
+class AverageVerifier:
+    """Weighted mean of the (N, 1 + n_classes) probabilities of several verifiers (e.g. HGB + DINOv2):
+    two verifiers built on different features make different mistakes, the mean keeps what both agree on."""
+
+    def __init__(self, members: Sequence, weights: Optional[Sequence[float]] = None):
+        if not members:
+            raise ValueError("AverageVerifier needs at least one verifier")
+        w = np.ones(len(members)) if weights is None else np.asarray(weights, float)
+        if len(w) != len(members) or (w < 0).any() or w.sum() <= 0:
+            raise ValueError(f"bad weights {weights} for {len(members)} verifiers")
+        self.members, self.weights = list(members), w / w.sum()
+
+    def predict_proba(self, image: np.ndarray, boxes: Sequence[Sequence[float]]) -> np.ndarray:
+        return sum(wi * m.predict_proba(image, boxes) for wi, m in zip(self.weights, self.members))

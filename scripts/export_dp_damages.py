@@ -14,7 +14,8 @@ AI layer
   * potholes and manholes: damage_pipeline.py's own clean output (its model and its rules:
     D40 >= 0.60, pothole on manhole, pothole in crack, static filter), unchanged, except that with
     --camera-height one is left out when less than --point-road-share of it lies on the road in the
-    road masks of the panoramas that see it (2-12 m).
+    road masks of the panoramas that see it (2-12 m). With --yolo-potholes N, this run's own potholes
+    are added when N or more panoramas see them, they are not on a manhole and they are on the road.
 
 Crack types: by default every crack type (longitudinal, transverse, alligator / "Crack") is ONE
 crack class, written in damage_pipeline.py's ``linear`` group (red dot) in both layers: PCI rates
@@ -153,6 +154,54 @@ def ai_cracks(run, road_masks, dmin=3.0, dmax=12.0, overlap=0.30, line_buffer=0.
     return out
 
 
+def yolo_potholes(run, road_masks, manholes, min_panos=3, join=1.0, manhole_gap=0.5, dmin=2.0, dmax=12.0,
+                  frames=None, camera_height=None, min_road_share=0.5):
+    """Potholes of this package's run that several panoramas confirm: detections within ``join`` m are one
+    pothole; kept when seen in >= ``min_panos`` panoramas, farther than ``manhole_gap`` m from every manhole
+    (damage_pipeline.py's pothole-on-manhole rule) and, with frames, mostly on the road."""
+    dets, _ = load_run_detections(run, road_masks, road_min_fraction=0.0)
+    dets = [d for d in dets if d["damage_type"] == "pothole" and d["footprint"] is not None and len(d["footprint"]) >= 3
+            and d["distance_m"] is not None and dmin <= d["distance_m"] <= dmax]
+    if not dets:
+        return [], []
+    xy = np.array([[d["x"], d["y"]] for d in dets])
+    lab = -np.ones(len(dets), int)
+    k = 0
+    for i in range(len(dets)):  # single-link clusters
+        if lab[i] >= 0:
+            continue
+        stack, lab[i] = [i], k
+        while stack:
+            j = stack.pop()
+            nb = np.where((np.hypot(*(xy - xy[j]).T) < join) & (lab < 0))[0]
+            lab[nb] = k
+            stack += list(nb)
+        k += 1
+    mtree = STRtree(manholes) if manholes else None
+    kept, dropped = [], []
+    for c in range(k):
+        members = [dets[i] for i in np.where(lab == c)[0]]
+        best = max(members, key=lambda d: d["score"])
+        poly = Polygon(best["footprint"]).buffer(0)
+        if poly.geom_type == "MultiPolygon":
+            poly = max(poly.geoms, key=lambda p: p.area)
+        n = len({d["image"] for d in members})
+        info = {"x": round(poly.centroid.x, 2), "y": round(poly.centroid.y, 2), "n_panos": n}
+        if n < min_panos:
+            continue
+        if mtree is not None and len(mtree.query(poly, predicate="dwithin", distance=manhole_gap)):
+            dropped.append(dict(info, why="on manhole"))
+            continue
+        share = None
+        if frames is not None:
+            share = roadclip.road_share(poly, list(frames.values()), camera_height)
+            if share is not None and share < min_road_share:
+                dropped.append(dict(info, why="off road", road_share=round(share, 3)))
+                continue
+        kept.append(dict(geom=poly, score=best["score"], n_panos=n, road_share=share))
+    return kept, dropped
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="this package's infer run folder of the section")
@@ -166,6 +215,8 @@ def main():
                     help="camera height above the road (m): cut cracks to the road point by point, check potholes/manholes too")
     ap.add_argument("--point-road-share", type=float, default=0.5,
                     help="potholes/manholes: least share on the road (mean over the panoramas that see them)")
+    ap.add_argument("--yolo-potholes", type=int, default=0, metavar="N",
+                    help="also add this run's potholes seen in >= N panoramas, not on a manhole, on the road (0 = off)")
     ap.add_argument("--crack-types", action="store_true",
                     help="keep alligator apart; default: every crack type is one 'crack' class (drawn in the linear group), as for PCI")
     a = ap.parse_args()
@@ -193,6 +244,17 @@ def main():
                                    "y": round(poly.centroid.y, 2), "road_share": round(share, 3)})
                     continue
             feats.append(f); n_dp += 1
+    yp_dropped = []
+    if a.yolo_potholes:
+        man = [Polygon(np.asarray(f["geometry"]["coordinates"][0], float)[:, :2]).buffer(0)
+               for f in feats if f["properties"]["group"] == "manhole"]
+        pots, yp_dropped = yolo_potholes(a.run, a.road_masks, man, a.yolo_potholes, frames=frames,
+                                         camera_height=a.camera_height, min_road_share=a.point_road_share)
+        for p in pots:
+            g = p["geom"]
+            feats.append(feature(len(feats) + 1, "pothole", g, size_of(np.asarray(g.exterior.coords)), g.area,
+                                 p["score"], p["n_panos"], source="panodamage YOLO",
+                                 road_share=None if p["road_share"] is None else round(p["road_share"], 3)))
     (out / "ai" / "damages_clean.geojson").write_text(json.dumps({"type": "FeatureCollection", "crs": CRS, "features": feats}), encoding="utf-8")
 
     cams = None
@@ -212,6 +274,9 @@ def main():
         poly = Polygon(ring).buffer(0)
         if poly.geom_type == "MultiPolygon":
             poly = max(poly.geoms, key=lambda p: p.area)
+        if poly.is_empty or poly.geom_type != "Polygon":  # broken ring (e.g. self-touching) that cleans to nothing
+            skipped += 1
+            continue
         sev = str(r["attrs"].get("Severity") or "").strip().lower()
         rf.append(feature(len(rf) + 1, g, poly, size_of(ring), poly.area, 1.0, "", label=r["label"],
                           severity=sev if sev in ("low", "medium", "high") else None))
@@ -220,7 +285,7 @@ def main():
     from collections import Counter
     cstats = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in cstats.items()}
     summ = {"ai": dict(Counter(f["properties"]["group"] for f in feats)), "ai_from_damage_pipeline": n_dp,
-            "road_clip": cstats, "damage_pipeline_off_road": dp_off,
+            "road_clip": cstats, "damage_pipeline_off_road": dp_off, "yolo_potholes_dropped": yp_dropped,
             "traditional": dict(Counter(f["properties"]["group"] for f in rf)), "reference_skipped": skipped}
     (out / "export_summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
     print(json.dumps(summ))

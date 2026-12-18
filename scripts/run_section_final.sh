@@ -23,6 +23,7 @@ GPU_PY="${GPU_PY:-$PY}"                                    # python with CUDA to
 VEH="${VEH:-$D/vehicle_mask4/vehicle_mask.png}"            # survey vehicle in the panoramas
 ROAD_MASKS="${ROAD_MASKS:-outputs/road_masks_best/$NAME}"    # road masks used for the AI damages
 CAM_H="${CAM_H:-3.055}"                                    # camera height above the road (m), data/camera_heights.json
+EXPORT_ARGS="${EXPORT_ARGS:-}"                             # extra export options, e.g. "--yolo-potholes 3" (off: final results)
 OUT="outputs/final/$NAME"
 
 # 0. road masks: Mask2Former (Mapillary Vistas) + the parked-car / curb rules, scored on the expert's
@@ -34,7 +35,7 @@ fi
 
 # 1. damages of both workflows in the damage_pipeline.py format, every crack type = one crack class;
 #    cracks cut to the road point by point, potholes/manholes (damage_pipeline.py) checked on the road mask
-"$PY" scripts/export_dp_damages.py --run "$RUN" --road-masks "$ROAD_MASKS" --dp-clean "$DP_RUN/clean" --camera-height "$CAM_H" \
+"$PY" scripts/export_dp_damages.py --run "$RUN" --road-masks "$ROAD_MASKS" --dp-clean "$DP_RUN/clean" --camera-height "$CAM_H" ${EXPORT_ARGS:-} \
     --reference "$REF" --traj "$TRAJ" --out-dir "$OUT/damages"
 
 # 1b. severity of every AI crack from the AI workflow only (crack opening in the panoramas, alligator class),

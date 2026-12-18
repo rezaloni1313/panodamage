@@ -254,6 +254,29 @@ every panorama), with `--units` for the coverage of the rated carriageway and `-
 On section 2 these masks cover 97 % of the rated carriageway (Grounded-SAM masks of damage_pipeline.py: 91-93 %) with a
 higher precision (0.97-0.98 against 0.94-0.96), so they are the default (`ROAD_MASKS` in `run_section_final.sh`).
 
+### Alternatives tested (options, off by default)
+
+Each was run on section 2 with everything else unchanged and scored against the expert (cracks within 0.5 m; PCI
+against LiDAR360 on the 6 whole sample units). None beat the final setup on the PCI, so the final results use none.
+
+| Option | How to use it | Cracks found (127) / F1 | PCI MAE / same class |
+|---|---|---|---|
+| **Final**: YOLO11s + hand-crafted-feature verifier (HGB) | `configs/torino_mms.yaml` | 119 / 0.942 | **6.1 / 6 of 6** |
+| Sharper views (1600 px instead of 960) | `configs/torino_mms_hr.yaml` | 119 / 0.932 | 7.6 / 5 of 6 |
+| VLM verifier: Qwen2.5-VL-3B-Instruct, zero-shot (`panodamage/vlm_verifier.py`) | `configs/torino_mms_vlm.yaml` (`verifier.kind: vlm`) | 119 / 0.932 | 8.3 / 4 of 6 |
+| DINOv2-base features + classifier trained on RDD2022 (`panodamage/deep_verifier.py`) | `scripts/train_deep_verifier.py`, `configs/torino_mms_dino.yaml` (`kind: dino`) | 121 / 0.941 | 7.0 / 5 of 6 |
+| HGB + DINOv2, mean of both verifiers (`verifier.AverageVerifier`) | `configs/torino_mms_combo.yaml` (`kind: hgb+dino`) | **123 / 0.955** | 6.7 / 5 of 6 |
+| Confirmed YOLO potholes added to damage_pipeline.py's | `export_dp_damages.py --yolo-potholes 3` (`EXPORT_ARGS` in `run_section_final.sh`) | 119 / 0.942 | **5.5 / 6 of 6** |
+
+* The DINOv2 verifier is the better classifier on the RDD2022 validation split (macro F1 0.73 against 0.63; it was
+  trained on all RDD2022 training tiles, the HGB verifier on a subset), but its extra cracks do not bring the PCI closer.
+* Qwen answers "crack" to almost every crack-like box, so it filters few false cracks; it is strict on potholes.
+* Pothole rule: a YOLO pothole is added when >= 3 panoramas see it (detections within 1 m are one), it is farther than
+  0.5 m from every manhole and half of it is on the road. Section 2: 3 added, 2 of them the expert's 3 potholes.
+  Section 1 (no expert potholes): none added (9 candidates removed: on manholes or off the road). Section 6_10_1:
+  1 added, a false one (patches); the expert's 4 potholes were detected by YOLO as cracks, not potholes. Patches are
+  its weak point (RDD2022 has no patch class), so it stays off.
+
 ## Tuning guide
 
 | Goal | Change |
