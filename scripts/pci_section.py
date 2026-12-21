@@ -14,6 +14,8 @@ Outputs (--out-dir)
                                       this code, AI PCI (--ai-severity) and the AI band (all low ... all high), the
                                       4-class condition of each (0-40 more degraded, 40-65 degraded,
                                       65-80 moderate, 80-100 good)
+  pci_ai.gpkg                         GeoPackage for the digital twin: layer pci_units (as pci_units.geojson) and
+                                      layer ai_damages (the AI damages of --ai); EPSG of the sample units
   pci_details.json                    every deduct value and CDV iteration
   pci_summary.json                    section means (area weighted) and agreement
   limmp_check.csv                     (LiDAR360 v6 only) LiMMP's own deduct values through our CDV step
@@ -166,6 +168,24 @@ def limmp_check(units: gpd.GeoDataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def write_gpkg(path, units_gdf, ai_path):
+    """One GeoPackage with the PCI per sample unit and the AI damages, in the CRS of the sample units."""
+    import geopandas as gpd
+    if os.path.exists(path):
+        os.remove(path)                                  # rewrite, never append to an old run
+    units_gdf.to_file(path, layer="pci_units", driver="GPKG")
+    dmg = gpd.read_file(ai_path)
+    if len(dmg):
+        if dmg.crs is None:
+            dmg = dmg.set_crs(units_gdf.crs)
+        elif units_gdf.crs is not None and dmg.crs != units_gdf.crs:
+            dmg = dmg.to_crs(units_gdf.crs)
+        for c in dmg.columns:                            # GPKG fields: no lists / dicts
+            if c != "geometry" and dmg[c].map(lambda v: isinstance(v, (list, dict))).any():
+                dmg[c] = dmg[c].map(lambda v: json.dumps(v) if isinstance(v, (list, dict)) else v)
+        dmg.to_file(path, layer="ai_damages", driver="GPKG")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--units", required=True)
@@ -202,6 +222,7 @@ def main(argv=None):
             out[c] = out[c].astype(float).round(2)
     out.drop(columns="geometry").to_csv(os.path.join(a.out_dir, "pci_units.csv"), index=False)
     out.to_file(os.path.join(a.out_dir, "pci_units.geojson"), driver="GeoJSON")
+    write_gpkg(os.path.join(a.out_dir, "pci_ai.gpkg"), out, a.ai)
     det = {u: {"lidar": rt.as_dict(), "ai": {s: res_ai[s][i].as_dict() for s in res_ai}}
            for i, (u, rt) in enumerate(zip(units.unit_id, res_t))}
     meta = dict(standard="ASTM D6433 (asphalt roads, metric)", none_severity=a.none_severity,
