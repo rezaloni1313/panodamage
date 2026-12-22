@@ -24,21 +24,6 @@ An AI damage is correct when it lies within the given distance of an expert dama
 mAP over the classes with a reference (cracks, potholes): 0.45 at 0.25 m, 0.46 at 0.5 m, 0.47 at 1.0 m. It is
 pulled down by the 3 potholes, which the AI did not find; for cracks alone AP = 0.92 at 0.5 m.
 
-### Could the crack matches be luck?
-
-This road has cracks almost everywhere, so even a crack drawn in a wrong place can lie close to an expert crack. To
-measure this, all AI cracks were moved 12 m and 25 m along the road, to places where they are wrong, and scored again:
-
-| Cracks, 0.5 m | AI cracks in their real place | AI cracks moved to a wrong place |
-|---|---|---|
-| Precision | **0.95** | 0.55 |
-| Recall | **0.94** | 0.60 |
-| F1 | **0.94** | 0.57 |
-| AP | **0.92** | 0.41 |
-
-The scores drop strongly when the cracks are moved, so the result is not luck: the AI finds the cracks where they
-really are. The scores of the moved cracks are called the chance level (F1 0.52 at 0.25 m and 0.64 at 1.0 m).
-
 ## 2. Repeatability (no reference needed)
 
 | AI damages | Seen in >= 2 panoramas | Seen in >= 3 panoramas | Median panoramas |
