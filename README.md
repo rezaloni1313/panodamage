@@ -29,6 +29,36 @@ then measures every defect in metres and rates its severity.
  JSON per image · CSV inventory · GeoJSON layer (QGIS / ArcGIS) · annotated images
 ```
 
+## Results: section 2 (200 m of urban road)
+
+The AI workflow (panoramas + YOLO11s trained only on RDD2022) against the traditional workflow (LiDAR MMS, expert
+mapping in LiDAR360) on the same road:
+
+| | AI workflow vs. LiDAR360 / expert |
+|---|---|
+| Expert cracks found (within 0.5 m) | **119 of 127** (recall 0.94) |
+| Crack precision / F1 / AP at 0.5 m | **0.95 / 0.94 / 0.92** (chance level: 0.55 / 0.57 / 0.41) |
+| Section PCI (ASTM D6433) | **47.7**, LiDAR360: 46.8 |
+| PCI per whole sample unit | same condition class in **6 of 6**, mean absolute difference 6.1 |
+| Potholes | **0 of 3** found: the main weakness of the current pipeline |
+
+**PCI per sample unit**, traditional above AI (U7 is a 53 m² end piece and is not in the PCI scores):
+
+![PCI per sample unit, traditional and AI workflow](outputs/final/section2/figures/fig3_pci_map.png)
+
+**Damage maps**, traditional above AI:
+
+![Damage maps, traditional and AI workflow](outputs/final/section2/figures/fig2_damage_maps.png)
+
+**Damages found by the AI workflow:**
+
+![Example detections](outputs/final/section2/figures/fig5_damage_photos.png)
+
+Full results: [RESULTS.md](outputs/final/section2/RESULTS.md) (road mask, damages, severity, PCI) ·
+[VALIDATION.md](outputs/final/section2/VALIDATION.md) (all scores) ·
+[pci_ai.gpkg](outputs/final/section2/pci/pci_ai.gpkg) (GeoPackage for QGIS: PCI units and AI damages) ·
+[alternatives tested](#alternatives-tested-options-off-by-default)
+
 ## Why this design
 
 | Problem | Solution |
@@ -48,7 +78,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt     # for a GPU, install the CUDA build of torch first
 pip install -e .
-pytest                               # 29 tests, no model weights needed
+pytest                               # 80 tests, no model weights needed
 ```
 
 ## 1. Annotate
@@ -330,4 +360,4 @@ workflow (LiDAR MMS + expert, LiDAR360) against the AI workflow: [RESULTS.md](ou
 (road mask, damages, crack severity, PCI), [VALIDATION.md](outputs/final/section2/VALIDATION.md) (precision,
 recall, F1, AP / mAP, repeatability, PCI agreement), the figures in `figures/` (fig1 road mask, fig2 damage maps,
 fig3 PCI map, fig4 crack severity map, fig5 damage photos, fig6 road masks against the LiDAR road) and the damages
-and PCI as GeoJSON / CSV (EPSG:25832). The panoramas and point clouds themselves are not published.
+and PCI as GeoPackage / GeoJSON / CSV (EPSG:25832). The panoramas and point clouds themselves are not published.

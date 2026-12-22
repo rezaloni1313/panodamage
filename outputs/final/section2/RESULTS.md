@@ -85,4 +85,4 @@ Classes: 0-40 more degraded (red), 40-65 degraded (orange), 65-80 moderate (yell
 * `figures/fig6_road_mask_comparison.png` - Grounded-SAM, the earlier and the final road mask on the rated carriageway (one panorama at a junction); `road_mask_scores.json`
 * `panoramas/` - the final AI damages drawn on all 101 panoramas (crack red with its severity and length, manhole cyan, pothole orange; not-road greyed out); `index.json` lists the damages in each (not on GitHub: street imagery)
 * `map_traditional/`, `map_ai/` - damage-map outputs; `damages/` - damages of both workflows (GeoJSON, EPSG:25832)
-* `pci/` - `pci_units.csv` / `.geojson` (QGIS), `pci_details.json` (every deduct value), `pci_summary.json`
+* `pci/` - `pci_ai.gpkg` (GeoPackage: layers `pci_units`, `ai_damages`), `pci_units.csv` / `.geojson` (QGIS), `pci_details.json` (every deduct value), `pci_summary.json`
