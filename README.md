@@ -37,7 +37,8 @@ mapping in LiDAR360) on the same road:
 | | AI workflow vs. LiDAR360 / expert |
 |---|---|
 | Expert cracks found (within 0.5 m) | **119 of 127** (recall 0.94) |
-| Crack precision / F1 / AP at 0.5 m | **0.95 / 0.94 / 0.92** (chance level: 0.55 / 0.57 / 0.41) |
+| Crack precision / F1 / AP at 0.5 m | **0.95 / 0.94 / 0.92** |
+| Is it luck? | No: with the AI cracks moved to a wrong place on the road, F1 drops from 0.94 to 0.57 |
 | Section PCI (ASTM D6433) | **47.7**, LiDAR360: 46.8 |
 | PCI per whole sample unit | same condition class in **6 of 6**, mean absolute difference 6.1 |
 | Potholes | **0 of 3** found: the main weakness of the current pipeline |

@@ -1,24 +1,43 @@
 # Section 2 - validation of the AI workflow
 
 Reference: the traditional workflow (LiDAR MMS + LiDAR360, expert), 127 cracks and 3 potholes; manholes not mapped.
-AI: 170 cracks, 0 potholes, 23 manholes (damages_clean.geojson, main road). Values in brackets are the chance
-level (the same AI damages moved 12 m and 25 m along the road); a score only means something above it.
+AI: 170 cracks, 0 potholes, 23 manholes (damages_clean.geojson, main road).
 Made with `python scripts/validate_section.py outputs/final/section2 --dist 0.25 0.5 1.0` -> `validation.json`.
 
 ## 1. Damage detection against the LiDAR reference (map level)
 
-| Class | Tolerance | Precision | Recall | F1 | AP |
+An AI damage is correct when it lies within the given distance of an expert damage of the same class.
+
+| Class | Distance allowed | Precision | Recall | F1 | AP |
 |---|---|---|---|---|---|
-| Cracks | 0.25 m | 0.93 (0.50) | 0.92 (0.55) | 0.93 (0.52) | 0.89 (0.36) |
-| Cracks | 0.5 m | 0.95 (0.55) | 0.94 (0.60) | 0.94 (0.57) | 0.92 (0.41) |
-| Cracks | 1.0 m | 0.98 (0.63) | 0.95 (0.66) | 0.96 (0.64) | 0.94 (0.51) |
-| Potholes | any | - (0 detected) | 0.00 (0 / 3) | - | 0.00 |
+| Cracks | 0.25 m | 0.93 | 0.92 | 0.93 | 0.89 |
+| **Cracks (main result)** | **0.5 m** | **0.95** | **0.94** | **0.94** | **0.92** |
+| Cracks | 1.0 m | 0.98 | 0.95 | 0.96 | 0.94 |
+| Potholes | any | none detected | 0.00 (0 of 3 found) | - | 0.00 |
 | Manholes | - | no reference | - | - | - |
 
-mAP over the classes with a reference (cracks, potholes): 0.45 at 0.25 m, 0.46 at 0.5 m, 0.47 at 1.0 m.
-mAP is pulled down by the 3 potholes, which the AI did not find; for cracks alone AP = 0.92 at 0.5 m.
-The damage polygons are large on this densely cracked road, so the chance level is high (0.57 F1): the gain
-above chance (+0.37 F1, +0.51 AP at 0.5 m) is the meaningful number.
+* **Precision**: the share of the AI cracks that the expert also has.
+* **Recall**: the share of the expert's cracks that the AI found (119 of 127 at 0.5 m).
+* **F1**: precision and recall combined in one number.
+* **AP**: average precision, which also takes the confidence score of each AI crack into account.
+
+mAP over the classes with a reference (cracks, potholes): 0.45 at 0.25 m, 0.46 at 0.5 m, 0.47 at 1.0 m. It is
+pulled down by the 3 potholes, which the AI did not find; for cracks alone AP = 0.92 at 0.5 m.
+
+### Could the crack matches be luck?
+
+This road has cracks almost everywhere, so even a crack drawn in a wrong place can lie close to an expert crack. To
+measure this, all AI cracks were moved 12 m and 25 m along the road, to places where they are wrong, and scored again:
+
+| Cracks, 0.5 m | AI cracks in their real place | AI cracks moved to a wrong place |
+|---|---|---|
+| Precision | **0.95** | 0.55 |
+| Recall | **0.94** | 0.60 |
+| F1 | **0.94** | 0.57 |
+| AP | **0.92** | 0.41 |
+
+The scores drop strongly when the cracks are moved, so the result is not luck: the AI finds the cracks where they
+really are. The scores of the moved cracks are called the chance level (F1 0.52 at 0.25 m and 0.64 at 1.0 m).
 
 ## 2. Repeatability (no reference needed)
 
