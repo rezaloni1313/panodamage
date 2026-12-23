@@ -1,0 +1,3 @@
+file,xmin,ymin,xmax,ymax,cell_m,raster_x0_px,raster_y0_px,width_px,height_px,n_damages
+overview_01_schematic-light.png,394215.20,4990416.67,394410.90,4990716.67,0.1,95,166,1957,3000,211
+overview_02_schematic-light.png,394348.54,4990716.63,394433.64,4990798.43,0.1,95,166,851,818,82

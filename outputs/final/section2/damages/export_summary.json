@@ -1,13 +1,14 @@
 {
  "ai": {
-  "linear": 170,
+  "linear": 215,
   "manhole": 23
  },
  "ai_from_damage_pipeline": 23,
  "road_clip": {
-  "line_m_before": 1905.6,
-  "line_m_kept": 1861.8,
-  "crack_off_road": 8
+  "line_m_before": 2890.4,
+  "line_m_kept": 2771.0,
+  "area_off_road": 2,
+  "crack_off_road": 23
  },
  "damage_pipeline_off_road": [
   {
@@ -17,6 +18,7 @@
    "road_share": 0.0
   }
  ],
+ "yolo_potholes_dropped": [],
  "traditional": {
   "linear": 127,
   "pothole": 3

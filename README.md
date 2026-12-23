@@ -29,35 +29,48 @@ then measures every defect in metres and rates its severity.
  JSON per image · CSV inventory · GeoJSON layer (QGIS / ArcGIS) · annotated images
 ```
 
-## Results: section 2 (200 m of urban road)
+## Results: three road sections in Turin
 
 The AI workflow (panoramas + YOLO11s trained only on RDD2022) against the traditional workflow (LiDAR MMS, expert
-mapping in LiDAR360) on the same road:
+mapping in LiDAR360) on the same roads. A crack counts as found when the other workflow has one within 0.5 m.
 
-| | AI workflow vs. LiDAR360 / expert |
-|---|---|
-| Expert cracks found (within 0.5 m) | **119 of 127** (recall 0.94) |
-| Crack precision / F1 / AP at 0.5 m | **0.95 / 0.94 / 0.92** |
-| Section PCI (ASTM D6433) | **47.7**, LiDAR360: 46.8 |
-| PCI per whole sample unit | same condition class in **6 of 6**, mean absolute difference 6.1 |
-| Potholes | **0 of 3** found: the main weakness of the current pipeline |
+| | Section 1 (254 m) | Section 2 (200 m) | Section 6_10_1 (393 m) |
+|---|---|---|---|
+| Expert cracks found | **129 of 130** | **121 of 127** | **110 of 140** |
+| Precision / recall | 0.84 / 0.99 | 0.93 / 0.95 | 0.79 / 0.79 |
+| **F1** / AP | **0.91** / 0.94 | **0.94** / 0.93 | **0.79** / 0.74 |
+| Expert potholes found | none to find | **0 of 3** | **0 of 4** |
+| Section PCI, AI (LiDAR360) | 51.4 (63.0) | 47.2 (46.8) | no LiDAR360 PCI |
+| PCI per whole unit: mean difference | 11.3 | 6.5 | - |
+| PCI per whole unit: same class | 3 of 10 | 5 of 6 | - |
 
-**PCI per sample unit**, traditional above AI (U7 is a 53 m² end piece and is not in the PCI scores):
+Cracks agree well on sections 1 and 2 and less on 6_10_1, a very degraded road with a photo every 4 m instead of 2 m.
+Potholes are the main weakness. The settings were chosen on these three sections, so none of them is an independent test.
+
+**Section 2, PCI per sample unit**, traditional above AI (U7 is a 53 m² end piece and is not in the PCI scores):
 
 ![PCI per sample unit, traditional and AI workflow](outputs/final/section2/figures/fig3_pci_map.png)
 
-**Damage maps**, traditional above AI:
+**Section 2, damage maps**, traditional above AI:
 
-![Damage maps, traditional and AI workflow](outputs/final/section2/figures/fig2_damage_maps.png)
+![Damage maps of section 2, traditional and AI workflow](outputs/final/section2/figures/fig2_damage_maps.png)
 
-**Damages found by the AI workflow:**
+**Section 1, damage maps**, traditional above AI:
+
+![Damage maps of section 1, traditional and AI workflow](outputs/final/section1/figures/fig2_damage_maps.png)
+
+**Section 6_10_1, damage maps**, traditional above AI:
+
+![Damage maps of section 6_10_1, traditional and AI workflow](outputs/final/section6_10_1/figures/fig2_damage_maps.png)
+
+**Damages found by the AI workflow (section 2):**
 
 ![Example detections](outputs/final/section2/figures/fig5_damage_photos.png)
 
-Full results: [RESULTS.md](outputs/final/section2/RESULTS.md) (road mask, damages, severity, PCI) ·
-[VALIDATION.md](outputs/final/section2/VALIDATION.md) (all scores) ·
-[pci_ai.gpkg](outputs/final/section2/pci/pci_ai.gpkg) (GeoPackage for QGIS: PCI units and AI damages) ·
-[alternatives tested](#alternatives-tested-options-off-by-default)
+Full results: [section 1](outputs/final/section1/RESULTS.md) · [section 2](outputs/final/section2/RESULTS.md)
+([all scores](outputs/final/section2/VALIDATION.md)) · [section 6_10_1](outputs/final/section6_10_1/RESULTS.md) ·
+GeoPackage for QGIS (PCI units and AI damages): [section 1](outputs/final/section1/pci/pci_ai.gpkg),
+[section 2](outputs/final/section2/pci/pci_ai.gpkg) · [alternatives tested](#alternatives-tested-options-off-by-default)
 
 ## Why this design
 
@@ -262,8 +275,8 @@ from the damages. Three PCI values per unit:
 * `pci_lidar360`: the PCI computed by LiDAR360 (traditional workflow, as delivered);
 * `pci_lidar_astm`: the expert's distresses and severities through `pci.py` (same method as the AI);
 * `pci_ai`: the AI damages through `pci.py`, each crack with the severity the AI workflow gave it
-  (`scripts/crack_severity.py`, `--ai-severity measured`). Only the AI's own data is used: every crack is
-  resampled from the full-resolution panoramas onto the road at 2 mm/px (native pixel ~3.4 mm at the crack) and
+  (`scripts/crack_severity.py`, `--ai-severity measured`). The expert's labels are not used: every crack is
+  resampled from the full-resolution panoramas onto the road (its height comes from the LiDAR surface) at 2 mm/px (native pixel ~3.4 mm at the crack) and
   its opening measured. As in LiDAR360, medium is the default; **low** = really thin (opening below 2 panorama
   pixels: a line with no visible opening), **high** = in network cracking (>= half of the detector's boxes in the
   crack are alligator_crack: ASTM "surrounded by medium / high random cracking"), opening > 75 mm or severely
@@ -286,18 +299,23 @@ higher precision (0.97-0.98 against 0.94-0.96), so they are the default (`ROAD_M
 
 ### Alternatives tested (options, off by default)
 
-Each was run on section 2 with everything else unchanged and scored against the expert (cracks within 0.5 m; PCI
-against LiDAR360 on the 6 whole sample units). None beat the final setup on the PCI, so the final results use none.
+Each was run on section 2 and scored against the expert (cracks within 0.5 m; PCI against LiDAR360 on the 6 whole
+sample units). All rows except the final one used the earlier detector limit (`conf: 0.10`). The final limit
+(`conf: 0.03`) lets the verifier judge faint detections too: it finds more of the expert's cracks on all three sections
+(section 1: 122 to 129 of 130, section 2: 119 to 121 of 127, section 6_10_1: 94 to 110 of 140) with nearly the same PCI.
 
 | Option | How to use it | Cracks found (127) / F1 | PCI MAE / same class |
 |---|---|---|---|
-| **Final**: YOLO11s + hand-crafted-feature verifier (HGB) | `configs/torino_mms.yaml` | 119 / 0.942 | **6.1 / 6 of 6** |
+| **Final**: YOLO11s + hand-crafted-feature verifier (HGB), `conf: 0.03` | `configs/torino_mms.yaml` | 121 / 0.939 | 6.5 / 5 of 6 |
+| The same with `conf: 0.10` (earlier results) | `--conf 0.10` | 119 / 0.942 | 6.6 / 6 of 6 |
 | Sharper views (1600 px instead of 960) | `configs/torino_mms_hr.yaml` | 119 / 0.932 | 7.6 / 5 of 6 |
 | VLM verifier: Qwen2.5-VL-3B-Instruct, zero-shot (`panodamage/vlm_verifier.py`) | `configs/torino_mms_vlm.yaml` (`verifier.kind: vlm`) | 119 / 0.932 | 8.3 / 4 of 6 |
 | DINOv2-base features + classifier trained on RDD2022 (`panodamage/deep_verifier.py`) | `scripts/train_deep_verifier.py`, `configs/torino_mms_dino.yaml` (`kind: dino`) | 121 / 0.941 | 7.0 / 5 of 6 |
 | HGB + DINOv2, mean of both verifiers (`verifier.AverageVerifier`) | `configs/torino_mms_combo.yaml` (`kind: hgb+dino`) | **123 / 0.955** | 6.7 / 5 of 6 |
-| Confirmed YOLO potholes added to damage_pipeline.py's | `export_dp_damages.py --yolo-potholes 3` (`EXPORT_ARGS` in `run_section_final.sh`) | 119 / 0.942 | **5.5 / 6 of 6** |
+| Confirmed YOLO potholes added to damage_pipeline.py's | `export_dp_damages.py --yolo-potholes 3` (`EXPORT_ARGS` in `run_section_final.sh`) | 119 / 0.942 | 5.5 / 6 of 6 |
 
+* The PCI figures of the other options were made before a severity fix (some cracks were measured on stored images of an
+  older outline; it moved the `conf: 0.10` row from 6.1 to 6.6), so they can be off by a few tenths.
 * The DINOv2 verifier is the better classifier on the RDD2022 validation split (macro F1 0.73 against 0.63; it was
   trained on all RDD2022 training tiles, the HGB verifier on a subset), but its extra cracks do not bring the PCI closer.
 * Qwen answers "crack" to almost every crack-like box, so it filters few false cracks; it is strict on potholes.
@@ -353,11 +371,10 @@ tests/           geometry, fusion, measurement, verifier, end-to-end on syntheti
 * Detection quality depends on your labelled data. Train and evaluate on imagery from your own
   camera, season and road type.
 
-## Published results: section 2
+## Published results
 
-`outputs/final/section2/` holds the final results of the survey's section 2 (200 m, 7 sample units), traditional
-workflow (LiDAR MMS + expert, LiDAR360) against the AI workflow: [RESULTS.md](outputs/final/section2/RESULTS.md)
-(road mask, damages, crack severity, PCI), [VALIDATION.md](outputs/final/section2/VALIDATION.md) (precision,
-recall, F1, AP / mAP, repeatability, PCI agreement), the figures in `figures/` (fig1 road mask, fig2 damage maps,
-fig3 PCI map, fig4 crack severity map, fig5 damage photos, fig6 road masks against the LiDAR road) and the damages
-and PCI as GeoPackage / GeoJSON / CSV (EPSG:25832). The panoramas and point clouds themselves are not published.
+`outputs/final/` holds the final results of three sections of the survey, traditional workflow (LiDAR MMS + expert,
+LiDAR360) against the AI workflow: `section1`, `section2` and `section6_10_1`, each with a `RESULTS.md`, the scores
+(`validation.json`), the figures and the damages of both workflows as GeoJSON (EPSG:25832). Sections 1 and 2 also have
+the crack severity and the PCI (GeoPackage / GeoJSON / CSV); section 6_10_1 has no LiDAR360 PCI to compare with. The
+panoramas and point clouds themselves are not published.

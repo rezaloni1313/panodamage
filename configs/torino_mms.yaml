@@ -23,7 +23,7 @@ projection:
 detector:
   weights: models/rdd2022_detector.pt
   imgsz: 960
-  conf: 0.10
+  conf: 0.03      # keep faint candidates: the verifier and the fused score limits below decide
   batch: 8
 
 verifier:

@@ -1,18 +1,18 @@
 {
- "cracks": 170,
+ "cracks": 215,
  "severity": {
-  "high": 9,
-  "rule_alligator": 9,
-  "medium": 133,
-  "rule_resolved": 60,
-  "low": 28,
-  "rule_thin": 28,
-  "rule_not_measured": 73
+  "high": 8,
+  "rule_alligator": 8,
+  "medium": 170,
+  "rule_resolved": 77,
+  "rule_not_measured": 93,
+  "low": 37,
+  "rule_thin": 37
  },
  "width_mm_percentiles_5_25_50_75_95": [
-  4.0,
-  6.4,
-  7.6,
+  3.6,
+  6.0,
+  8.0,
   10.0,
   14.8
  ],
@@ -24,32 +24,32 @@
   "wide_mm": 75.0
  },
  "length_m": {
-  "low": 107.1,
-  "medium": 350.1,
-  "high": 31.9
+  "low": 138.2,
+  "medium": 437.6,
+  "high": 21.9
  },
  "vs_expert": {
-  "matched_reference_cracks": 117,
+  "matched_reference_cracks": 119,
   "confusion_expert_rows_ai_cols": {
    "low": {
-    "low": 7,
-    "medium": 18,
+    "low": 5,
+    "medium": 20,
     "high": 0
    },
    "medium": {
-    "low": 11,
-    "medium": 59,
+    "low": 16,
+    "medium": 55,
     "high": 3
    },
    "high": {
-    "low": 2,
-    "medium": 16,
-    "high": 1
+    "low": 5,
+    "medium": 15,
+    "high": 0
    }
   },
-  "agreement": 0.573,
-  "within_one_level": 0.983,
-  "cohen_kappa": 0.075,
+  "agreement": 0.504,
+  "within_one_level": 0.958,
+  "cohen_kappa": -0.034,
   "length_m_by_severity": {
    "expert": {
     "low": 33.352486312389374,
@@ -57,14 +57,14 @@
     "high": 170.28944969177246
    },
    "ai": {
-    "low": 107.11,
-    "medium": 350.07,
-    "high": 31.95
+    "low": 138.25,
+    "medium": 437.61,
+    "high": 21.89
    }
   },
   "by_method": {
-   "Image": 0.573,
-   "Manual": 0.571
+   "Image": 0.52,
+   "Manual": 0.477
   }
  }
 }

@@ -135,6 +135,8 @@ def opt_c(d, out, sec, out_png=None):
     for w in ("traditional", "ai"):
         g = json.loads((sec / f"damages/{w}/damages_clean.geojson").read_text(encoding="utf-8"))
         dam[w] = [rot(np.array(f["geometry"]["coordinates"][0])[:, :2]) for f in g["features"]]
+    span = np.ptp(rot(allp)[:, 0])
+    sep = "\n" if np.median([np.ptp(rot(p)[:, 0]) for p in polys.values()]) < 0.1 * span else "  "   # long section: two lines
     fig, axes = plt.subplots(2, 1, figsize=(10, 4.4), sharex=True, sharey=True)
     for ax, (title, vals, w) in zip(axes, (("Traditional (LiDAR MMS + LiDAR360)", lid, "traditional"),
                                            ("AI (panoramas + YOLO, ASTM D6433)", ai, "ai"))):
@@ -142,7 +144,7 @@ def opt_c(d, out, sec, out_png=None):
             p = rot(polys[u])
             ax.add_patch(MPoly(p, closed=True, facecolor=pci_class(v)[1], edgecolor="white", lw=2, alpha=0.85))
             cx, cy = p.mean(0)
-            ax.text(cx, p[:, 1].max() + 1.5, f"{u}  {v:.1f}", ha="center", va="bottom", fontsize=9, color=INK, weight="bold")
+            ax.text(cx, p[:, 1].max() + 1.5, f"{u}{sep}{v:.1f}", ha="center", va="bottom", fontsize=9, color=INK, weight="bold")
         for p in dam[w]:
             ax.add_patch(MPoly(p, closed=True, facecolor="none", edgecolor=INK, lw=0.5, alpha=0.6))
         ax.set_title(title, loc="left", fontsize=10.5, color=INK, pad=24)

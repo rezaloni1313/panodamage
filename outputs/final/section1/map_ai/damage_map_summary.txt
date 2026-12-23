@@ -1,0 +1,18 @@
+DAMAGE MAP
+date 2026-12-23
+damages file: outputs/final/section1/damages/ai/damages_clean.geojson
+title: Section 1 - AI workflow (panoramas + YOLO)
+
+damages per group: linear 269, alligator 0, pothole 0, manhole 24
+outside the main road: 24, of which linear 24, alligator 0, pothole 0, manhole 0  (not drawn, listed in outside_main_road.csv)
+main road shape 2530 m2 of 6160 m2; removed by (a) distance 3588 m2, (b) not connected 0 m2, (c) spurs 43 m2 (half width 5 m)
+damages in the file 317, skipped 0
+style: schematic-light (strips: schematic-light, tiles: schematic-light); road footprint: cloud
+street axis 62.6 deg, length along the axis 383 m, single pictures written 1, 4231 x 494 px at 0.100 m/px
+overview strips written 2 (of 2 planned), cell 0.1 m, strip length 300 m
+detail tiles written 0 (of 0 planned), tile 40 m, cell 0.05 m, zoom 1 -> 0.05 m/px
+background (lidar-intensity): intensity; cloud files 1
+cloud points read 47,565,844, inside the corridor (25 m) 41,087,972, used for z 3,000,000 (random subsample, limit 3,000,000)
+files not read (outside the corridor): 0; files with a read error: 0
+damages with a z: 308; damages outside the cloud (nearest cloud point farther than 2 m, drawn on the dark background, z empty): 9  numbers: [125, 176, 178, 180, 219, 220, 236, 254, 271]
+time 32.5 s

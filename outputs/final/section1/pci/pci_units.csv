@@ -1,0 +1,13 @@
+unit_id,road_line,unit,area_m2,pci_lidar360,class_lidar360,pci_lidar_astm,class_lidar_astm,pci_ai,class_ai,pci_ai_low,pci_ai_medium,pci_ai_high
+U1,1,1,225.0,60.36,Degraded,57.9,Degraded,45.27,Degraded,70.64,54.74,11.64
+U2,1,2,225.0,68.33,Moderate,46.96,Degraded,50.1,Degraded,65.07,49.17,2.2
+U3,1,3,225.0,67.75,Moderate,59.3,Degraded,55.59,Degraded,70.25,54.35,10.97
+U4,1,4,225.0,65.38,Moderate,61.45,Degraded,52.2,Degraded,68.38,52.48,7.81
+U5,1,5,225.0,65.92,Moderate,64.5,Degraded,59.78,Degraded,74.77,58.87,18.64
+U6,1,6,17.4,82.19,Good,85.77,Good,85.66,Good,85.66,72.91,46.11
+U7,2,7,225.0,61.62,Degraded,35.48,More degraded,53.8,Degraded,70.22,54.32,10.93
+U8,2,8,225.0,67.17,Moderate,61.39,Degraded,58.21,Degraded,73.75,57.85,16.92
+U9,2,9,225.0,66.43,Moderate,60.51,Degraded,56.94,Degraded,71.07,55.17,12.37
+U10,2,10,225.0,57.18,Degraded,61.42,Degraded,55.75,Degraded,70.62,54.72,11.61
+U11,2,11,225.0,54.25,Degraded,59.16,Degraded,34.04,More degraded,68.92,53.02,8.72
+U12,2,12,131.66,53.37,Degraded,58.28,Degraded,33.87,More degraded,71.1,55.2,12.43

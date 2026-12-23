@@ -1,0 +1,2 @@
+file,style,raster_x0_px,raster_y0_px,width_px,height_px,cell_m,u0,v_top,xo,yo,cos,sin,angle_deg,u_start,length_m
+map_schematic-light_single.png,schematic-light,95,166,4231,494,0.10000,-217.796,24.524,394327.800,4990613.975,0.460695354,0.887558331,62.568,-197.796,383.03

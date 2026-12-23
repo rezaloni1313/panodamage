@@ -1,0 +1,87 @@
+{
+ "ai": {
+  "linear": 179,
+  "manhole": 23
+ },
+ "ai_from_damage_pipeline": 23,
+ "road_clip": {
+  "line_m_before": 895.4,
+  "line_m_kept": 639.3,
+  "crack_off_road": 109,
+  "area_off_road": 4
+ },
+ "damage_pipeline_off_road": [
+  {
+   "group": "manhole",
+   "x": 397731.9,
+   "y": 4995102.09,
+   "road_share": 0.155
+  },
+  {
+   "group": "manhole",
+   "x": 397693.71,
+   "y": 4995138.41,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397694.55,
+   "y": 4995138.99,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397695.14,
+   "y": 4995140.16,
+   "road_share": 0.0
+  },
+  {
+   "group": "pothole",
+   "x": 397693.13,
+   "y": 4995141.19,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397702.05,
+   "y": 4995150.69,
+   "road_share": 0.452
+  },
+  {
+   "group": "manhole",
+   "x": 397441.76,
+   "y": 4995235.4,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397412.3,
+   "y": 4995245.91,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397414.33,
+   "y": 4995245.94,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397413.13,
+   "y": 4995246.15,
+   "road_share": 0.0
+  },
+  {
+   "group": "manhole",
+   "x": 397423.61,
+   "y": 4995253.56,
+   "road_share": 0.429
+  }
+ ],
+ "yolo_potholes_dropped": [],
+ "traditional": {
+  "linear": 140,
+  "pothole": 4
+ },
+ "reference_skipped": 2
+}

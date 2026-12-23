@@ -35,6 +35,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -56,6 +57,11 @@ LEVELS = ("low", "medium", "high")
 
 def imread(p, flag=cv2.IMREAD_GRAYSCALE):
     return cv2.imdecode(np.fromfile(p, np.uint8), flag)
+
+
+def shape_key(geometry):
+    """Cache name of a crack: its outline, not its number (numbers and outlines change between exports)."""
+    return hashlib.sha1(json.dumps(geometry, sort_keys=True).encode()).hexdigest()[:16]
 
 
 class Heights:
@@ -298,7 +304,7 @@ def main():
         os.makedirs(a.cache_dir, exist_ok=True)
     for n_done, name in enumerate(sorted(plan)):
         stem = os.path.splitext(name)[0]
-        keys = {i: os.path.join(a.cache_dir, f"{feats[i]['properties']['num']}_{stem}.npz") if a.cache_dir else None
+        keys = {i: os.path.join(a.cache_dir, f"{shape_key(feats[i]['geometry'])}_{stem}.npz") if a.cache_dir else None
                 for i in plan[name]}
         pano = vm = None
         if not all(k and os.path.exists(k) for k in keys.values()):

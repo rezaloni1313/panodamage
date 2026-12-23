@@ -2,49 +2,49 @@
  "area_weighted_mean": {
   "pci_lidar360": 46.8,
   "pci_lidar_astm": 27.9,
-  "pci_ai": 47.7,
-  "pci_ai_low": 70.5,
-  "pci_ai_medium": 54.7,
-  "pci_ai_high": 11.8
+  "pci_ai": 47.2,
+  "pci_ai_low": 68.0,
+  "pci_ai_medium": 52.1,
+  "pci_ai_high": 7.2
  },
  "pci_ai_vs_pci_lidar360": {
-  "bias": -0.3,
-  "mae": 6.1,
-  "same_class": 6
+  "bias": -0.9,
+  "mae": 6.5,
+  "same_class": 5
  },
  "pci_ai_low_vs_pci_lidar360": {
-  "bias": 22.8,
-  "mae": 22.8,
+  "bias": 20.2,
+  "mae": 20.2,
   "same_class": 0
  },
  "pci_ai_medium_vs_pci_lidar360": {
-  "bias": 7.0,
-  "mae": 10.3,
+  "bias": 4.3,
+  "mae": 8.9,
   "same_class": 4
  },
  "pci_ai_high_vs_pci_lidar360": {
-  "bias": -36.0,
-  "mae": 36.0,
+  "bias": -40.7,
+  "mae": 40.7,
   "same_class": 2
  },
  "pci_ai_vs_pci_lidar_astm": {
-  "bias": 20.6,
-  "mae": 21.3,
-  "same_class": 3
+  "bias": 20.0,
+  "mae": 21.5,
+  "same_class": 2
  },
  "pci_ai_low_vs_pci_lidar_astm": {
-  "bias": 43.7,
-  "mae": 43.7,
+  "bias": 41.1,
+  "mae": 41.1,
   "same_class": 0
  },
  "pci_ai_medium_vs_pci_lidar_astm": {
-  "bias": 27.9,
-  "mae": 28.7,
+  "bias": 25.2,
+  "mae": 26.8,
   "same_class": 1
  },
  "pci_ai_high_vs_pci_lidar_astm": {
-  "bias": -15.1,
-  "mae": 18.0,
+  "bias": -19.8,
+  "mae": 19.8,
   "same_class": 5
  },
  "units_whole": 6,

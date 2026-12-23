@@ -1,0 +1,1567 @@
+{
+ "meta": {
+  "standard": "ASTM D6433 (asphalt roads, metric)",
+  "none_severity": "ignore",
+  "ai_severity": "measured",
+  "ai_unmeasured": "medium",
+  "crack_curve": "long_trans",
+  "curve_sources": {
+   "deduct": "ASTM D6433 asphalt deduct curves, points digitised in brandnewbox/pavement_condition_index (github.com/brandnewbox/pavement_condition_index, lookups/observed_deduct_values.rb); cross-checked with Wu, K. (2015) Development of PCI-based Pavement Performance Model for Management of Road Infrastructure System, M.S. thesis, Arizona State University, Appendix A",
+   "cdv": "ASTM D6433 asphalt CDV curves q=2..7, same library (observed_corrected_deduct_values.rb); q>7 uses q=7",
+   "density": "alligator, patching: m2/m2; longitudinal & transverse: m/m2 (as LiDAR360 LiMMP); potholes: count/ft2; x 100"
+  },
+  "classes": "0-40 more degraded, 40-65 degraded, 65-80 moderate, 80-100 good"
+ },
+ "units": {
+  "U1": {
+   "lidar": {
+    "pci": 57.9,
+    "rating": "Fair",
+    "max_cdv": 42.1,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 13.3867,
+      "density": 5.9497,
+      "dv": 12.51
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 46.209,
+      "density": 20.5373,
+      "dv": 40.1
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 52.61,
+      "cdv": 38.67
+     },
+     {
+      "q": 1,
+      "tdv": 42.1,
+      "cdv": 42.1
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 70.64,
+     "rating": "Fair",
+     "max_cdv": 29.36,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 72.815,
+       "density": 32.3622,
+       "dv": 29.36
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 29.36,
+       "cdv": 29.36
+      }
+     ]
+    },
+    "medium": {
+     "pci": 54.74,
+     "rating": "Poor",
+     "max_cdv": 45.26,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 72.815,
+       "density": 32.3622,
+       "dv": 45.26
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 45.26,
+       "cdv": 45.26
+      }
+     ]
+    },
+    "high": {
+     "pci": 11.64,
+     "rating": "Serious",
+     "max_cdv": 88.36,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 72.815,
+       "density": 32.3622,
+       "dv": 88.36
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 88.36,
+       "cdv": 88.36
+      }
+     ]
+    },
+    "measured": {
+     "pci": 45.27,
+     "rating": "Poor",
+     "max_cdv": 54.73,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 6.0804,
+       "density": 2.7024,
+       "dv": 32.17
+      },
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 12.0168,
+       "density": 5.3408,
+       "dv": 11.63
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 54.7178,
+       "density": 24.319,
+       "dv": 42.02
+      }
+     ],
+     "iterations": [
+      {
+       "q": 3,
+       "tdv": 85.82,
+       "cdv": 54.31
+      },
+      {
+       "q": 2,
+       "tdv": 76.19,
+       "cdv": 54.73
+      },
+      {
+       "q": 1,
+       "tdv": 46.02,
+       "cdv": 46.02
+      }
+     ]
+    }
+   }
+  },
+  "U2": {
+   "lidar": {
+    "pci": 46.96,
+    "rating": "Poor",
+    "max_cdv": 53.04,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "high",
+      "quantity": 7.1621,
+      "density": 3.1831,
+      "dv": 34.98
+     },
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 2.1521,
+      "density": 0.9565,
+      "dv": 1.92
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 36.2591,
+      "density": 16.1152,
+      "dv": 36.87
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 73.77,
+      "cdv": 53.04
+     },
+     {
+      "q": 1,
+      "tdv": 40.79,
+      "cdv": 40.79
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 65.07,
+     "rating": "Fair",
+     "max_cdv": 34.93,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 118.9692,
+       "density": 52.8752,
+       "dv": 34.93
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 34.93,
+       "cdv": 34.93
+      }
+     ]
+    },
+    "medium": {
+     "pci": 49.17,
+     "rating": "Poor",
+     "max_cdv": 50.83,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 118.9692,
+       "density": 52.8752,
+       "dv": 50.83
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 50.83,
+       "cdv": 50.83
+      }
+     ]
+    },
+    "high": {
+     "pci": 2.2,
+     "rating": "Failed",
+     "max_cdv": 97.8,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 118.9692,
+       "density": 52.8752,
+       "dv": 97.8
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 97.8,
+       "cdv": 97.8
+      }
+     ]
+    },
+    "measured": {
+     "pci": 50.1,
+     "rating": "Poor",
+     "max_cdv": 49.9,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 27.0654,
+       "density": 12.0291,
+       "dv": 18.62
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 91.9038,
+       "density": 40.8461,
+       "dv": 47.9
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 66.52,
+       "cdv": 48.07
+      },
+      {
+       "q": 1,
+       "tdv": 49.9,
+       "cdv": 49.9
+      }
+     ]
+    }
+   }
+  },
+  "U3": {
+   "lidar": {
+    "pci": 59.3,
+    "rating": "Fair",
+    "max_cdv": 40.7,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 13.5854,
+      "density": 6.038,
+      "dv": 12.63
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 41.491,
+      "density": 18.4404,
+      "dv": 38.7
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 51.32,
+      "cdv": 37.8
+     },
+     {
+      "q": 1,
+      "tdv": 40.7,
+      "cdv": 40.7
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 70.25,
+     "rating": "Fair",
+     "max_cdv": 29.75,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 75.3863,
+       "density": 33.505,
+       "dv": 29.75
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 29.75,
+       "cdv": 29.75
+      }
+     ]
+    },
+    "medium": {
+     "pci": 54.35,
+     "rating": "Poor",
+     "max_cdv": 45.65,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 75.3863,
+       "density": 33.505,
+       "dv": 45.65
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 45.65,
+       "cdv": 45.65
+      }
+     ]
+    },
+    "high": {
+     "pci": 10.97,
+     "rating": "Failed",
+     "max_cdv": 89.03,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 75.3863,
+       "density": 33.505,
+       "dv": 89.03
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 89.03,
+       "cdv": 89.03
+      }
+     ]
+    },
+    "measured": {
+     "pci": 55.59,
+     "rating": "Poor",
+     "max_cdv": 44.41,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 18.7381,
+       "density": 8.3281,
+       "dv": 15.22
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 56.6481,
+       "density": 25.1769,
+       "dv": 42.41
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 57.63,
+       "cdv": 42.09
+      },
+      {
+       "q": 1,
+       "tdv": 44.41,
+       "cdv": 44.41
+      }
+     ]
+    }
+   }
+  },
+  "U4": {
+   "lidar": {
+    "pci": 61.45,
+    "rating": "Fair",
+    "max_cdv": 38.55,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 40.0677,
+      "density": 17.8079,
+      "dv": 22.69
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 21.2082,
+      "density": 9.4259,
+      "dv": 29.73
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 52.42,
+      "cdv": 38.55
+     },
+     {
+      "q": 1,
+      "tdv": 31.73,
+      "cdv": 31.73
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 68.38,
+     "rating": "Fair",
+     "max_cdv": 31.62,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 88.845,
+       "density": 39.4867,
+       "dv": 31.62
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 31.62,
+       "cdv": 31.62
+      }
+     ]
+    },
+    "medium": {
+     "pci": 52.48,
+     "rating": "Poor",
+     "max_cdv": 47.52,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 88.845,
+       "density": 39.4867,
+       "dv": 47.52
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 47.52,
+       "cdv": 47.52
+      }
+     ]
+    },
+    "high": {
+     "pci": 7.81,
+     "rating": "Failed",
+     "max_cdv": 92.19,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 88.845,
+       "density": 39.4867,
+       "dv": 92.19
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 92.19,
+       "cdv": 92.19
+      }
+     ]
+    },
+    "measured": {
+     "pci": 52.2,
+     "rating": "Poor",
+     "max_cdv": 47.8,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 0.95,
+       "density": 0.4222,
+       "dv": 0.4
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 87.895,
+       "density": 39.0644,
+       "dv": 47.4
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 47.8,
+       "cdv": 47.8
+      }
+     ]
+    }
+   }
+  },
+  "U5": {
+   "lidar": {
+    "pci": 64.5,
+    "rating": "Fair",
+    "max_cdv": 35.5,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 37.4177,
+      "density": 16.6301,
+      "dv": 21.98
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 15.5089,
+      "density": 6.8929,
+      "dv": 26.18
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 48.16,
+      "cdv": 35.5
+     },
+     {
+      "q": 1,
+      "tdv": 28.18,
+      "cdv": 28.18
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 74.77,
+     "rating": "Satisfactory",
+     "max_cdv": 25.23,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 50.6181,
+       "density": 22.4969,
+       "dv": 25.23
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 25.23,
+       "cdv": 25.23
+      }
+     ]
+    },
+    "medium": {
+     "pci": 58.87,
+     "rating": "Fair",
+     "max_cdv": 41.13,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 50.6181,
+       "density": 22.4969,
+       "dv": 41.13
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 41.13,
+       "cdv": 41.13
+      }
+     ]
+    },
+    "high": {
+     "pci": 18.64,
+     "rating": "Serious",
+     "max_cdv": 81.36,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 50.6181,
+       "density": 22.4969,
+       "dv": 81.36
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 81.36,
+       "cdv": 81.36
+      }
+     ]
+    },
+    "measured": {
+     "pci": 59.78,
+     "rating": "Fair",
+     "max_cdv": 40.22,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 10.58,
+       "density": 4.7022,
+       "dv": 10.61
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 40.0381,
+       "density": 17.7947,
+       "dv": 38.22
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 48.82,
+       "cdv": 36.0
+      },
+      {
+       "q": 1,
+       "tdv": 40.22,
+       "cdv": 40.22
+      }
+     ]
+    }
+   }
+  },
+  "U6": {
+   "lidar": {
+    "pci": 85.77,
+    "rating": "Satisfactory",
+    "max_cdv": 14.23,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "low",
+      "quantity": 1.2819,
+      "density": 7.3685,
+      "dv": 14.23
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 14.23,
+      "cdv": 14.23
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 85.66,
+     "rating": "Satisfactory",
+     "max_cdv": 14.34,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 1.2991,
+       "density": 7.4673,
+       "dv": 14.34
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 14.34,
+       "cdv": 14.34
+      }
+     ]
+    },
+    "medium": {
+     "pci": 72.91,
+     "rating": "Satisfactory",
+     "max_cdv": 27.09,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 1.2991,
+       "density": 7.4673,
+       "dv": 27.09
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 27.09,
+       "cdv": 27.09
+      }
+     ]
+    },
+    "high": {
+     "pci": 46.11,
+     "rating": "Poor",
+     "max_cdv": 53.89,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 1.2991,
+       "density": 7.4673,
+       "dv": 53.89
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 53.89,
+       "cdv": 53.89
+      }
+     ]
+    },
+    "measured": {
+     "pci": 85.66,
+     "rating": "Satisfactory",
+     "max_cdv": 14.34,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 1.2991,
+       "density": 7.4673,
+       "dv": 14.34
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 14.34,
+       "cdv": 14.34
+      }
+     ]
+    }
+   }
+  },
+  "U7": {
+   "lidar": {
+    "pci": 35.48,
+    "rating": "Very Poor",
+    "max_cdv": 64.52,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "high",
+      "quantity": 15.0457,
+      "density": 6.687,
+      "dv": 51.24
+     },
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 46.227,
+      "density": 20.5453,
+      "dv": 40.11
+     }
+    ],
+    "iterations": [
+     {
+      "q": 2,
+      "tdv": 91.34,
+      "cdv": 64.52
+     },
+     {
+      "q": 1,
+      "tdv": 53.24,
+      "cdv": 53.24
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 70.22,
+     "rating": "Fair",
+     "max_cdv": 29.78,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 75.5634,
+       "density": 33.5838,
+       "dv": 29.78
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 29.78,
+       "cdv": 29.78
+      }
+     ]
+    },
+    "medium": {
+     "pci": 54.32,
+     "rating": "Poor",
+     "max_cdv": 45.68,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 75.5634,
+       "density": 33.5838,
+       "dv": 45.68
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 45.68,
+       "cdv": 45.68
+      }
+     ]
+    },
+    "high": {
+     "pci": 10.93,
+     "rating": "Failed",
+     "max_cdv": 89.07,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 75.5634,
+       "density": 33.5838,
+       "dv": 89.07
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 89.07,
+       "cdv": 89.07
+      }
+     ]
+    },
+    "measured": {
+     "pci": 53.8,
+     "rating": "Poor",
+     "max_cdv": 46.2,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 9.2303,
+       "density": 4.1023,
+       "dv": 9.5
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 66.3332,
+       "density": 29.4814,
+       "dv": 44.2
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 53.71,
+       "cdv": 39.42
+      },
+      {
+       "q": 1,
+       "tdv": 46.2,
+       "cdv": 46.2
+      }
+     ]
+    }
+   }
+  },
+  "U8": {
+   "lidar": {
+    "pci": 61.39,
+    "rating": "Fair",
+    "max_cdv": 38.61,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 41.2169,
+      "density": 18.3186,
+      "dv": 38.61
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 38.61,
+      "cdv": 38.61
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 73.75,
+     "rating": "Satisfactory",
+     "max_cdv": 26.25,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 55.3403,
+       "density": 24.5957,
+       "dv": 26.25
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 26.25,
+       "cdv": 26.25
+      }
+     ]
+    },
+    "medium": {
+     "pci": 57.85,
+     "rating": "Fair",
+     "max_cdv": 42.15,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 55.3403,
+       "density": 24.5957,
+       "dv": 42.15
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 42.15,
+       "cdv": 42.15
+      }
+     ]
+    },
+    "high": {
+     "pci": 16.92,
+     "rating": "Serious",
+     "max_cdv": 83.08,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 55.3403,
+       "density": 24.5957,
+       "dv": 83.08
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 83.08,
+       "cdv": 83.08
+      }
+     ]
+    },
+    "measured": {
+     "pci": 58.21,
+     "rating": "Fair",
+     "max_cdv": 41.79,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 10.3604,
+       "density": 4.6046,
+       "dv": 10.44
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 44.9799,
+       "density": 19.9911,
+       "dv": 39.79
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 50.23,
+       "cdv": 37.06
+      },
+      {
+       "q": 1,
+       "tdv": 41.79,
+       "cdv": 41.79
+      }
+     ]
+    }
+   }
+  },
+  "U9": {
+   "lidar": {
+    "pci": 60.51,
+    "rating": "Fair",
+    "max_cdv": 39.49,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 43.9825,
+      "density": 19.5478,
+      "dv": 39.49
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 39.49,
+      "cdv": 39.49
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 71.07,
+     "rating": "Satisfactory",
+     "max_cdv": 28.93,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 70.0998,
+       "density": 31.1555,
+       "dv": 28.93
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 28.93,
+       "cdv": 28.93
+      }
+     ]
+    },
+    "medium": {
+     "pci": 55.17,
+     "rating": "Poor",
+     "max_cdv": 44.83,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 70.0998,
+       "density": 31.1555,
+       "dv": 44.83
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 44.83,
+       "cdv": 44.83
+      }
+     ]
+    },
+    "high": {
+     "pci": 12.37,
+     "rating": "Serious",
+     "max_cdv": 87.63,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 70.0998,
+       "density": 31.1555,
+       "dv": 87.63
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 87.63,
+       "cdv": 87.63
+      }
+     ]
+    },
+    "measured": {
+     "pci": 56.94,
+     "rating": "Fair",
+     "max_cdv": 43.06,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 19.8263,
+       "density": 8.8117,
+       "dv": 15.68
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 50.2735,
+       "density": 22.3438,
+       "dv": 41.06
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 56.74,
+       "cdv": 41.48
+      },
+      {
+       "q": 1,
+       "tdv": 43.06,
+       "cdv": 43.06
+      }
+     ]
+    }
+   }
+  },
+  "U10": {
+   "lidar": {
+    "pci": 61.42,
+    "rating": "Fair",
+    "max_cdv": 38.58,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 41.1228,
+      "density": 18.2768,
+      "dv": 38.58
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 38.58,
+      "cdv": 38.58
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 70.62,
+     "rating": "Fair",
+     "max_cdv": 29.38,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 72.9366,
+       "density": 32.4163,
+       "dv": 29.38
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 29.38,
+       "cdv": 29.38
+      }
+     ]
+    },
+    "medium": {
+     "pci": 54.72,
+     "rating": "Poor",
+     "max_cdv": 45.28,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 72.9366,
+       "density": 32.4163,
+       "dv": 45.28
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 45.28,
+       "cdv": 45.28
+      }
+     ]
+    },
+    "high": {
+     "pci": 11.61,
+     "rating": "Serious",
+     "max_cdv": 88.39,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 72.9366,
+       "density": 32.4163,
+       "dv": 88.39
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 88.39,
+       "cdv": 88.39
+      }
+     ]
+    },
+    "measured": {
+     "pci": 55.75,
+     "rating": "Poor",
+     "max_cdv": 44.25,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 17.1134,
+       "density": 7.6059,
+       "dv": 14.49
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 55.8232,
+       "density": 24.8103,
+       "dv": 42.25
+      }
+     ],
+     "iterations": [
+      {
+       "q": 2,
+       "tdv": 56.74,
+       "cdv": 41.48
+      },
+      {
+       "q": 1,
+       "tdv": 44.25,
+       "cdv": 44.25
+      }
+     ]
+    }
+   }
+  },
+  "U11": {
+   "lidar": {
+    "pci": 59.16,
+    "rating": "Fair",
+    "max_cdv": 40.84,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 49.3152,
+      "density": 21.9179,
+      "dv": 40.84
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 40.84,
+      "cdv": 40.84
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 68.92,
+     "rating": "Fair",
+     "max_cdv": 31.08,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 84.7558,
+       "density": 37.6693,
+       "dv": 31.08
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 31.08,
+       "cdv": 31.08
+      }
+     ]
+    },
+    "medium": {
+     "pci": 53.02,
+     "rating": "Poor",
+     "max_cdv": 46.98,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 84.7558,
+       "density": 37.6693,
+       "dv": 46.98
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 46.98,
+       "cdv": 46.98
+      }
+     ]
+    },
+    "high": {
+     "pci": 8.72,
+     "rating": "Failed",
+     "max_cdv": 91.28,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 84.7558,
+       "density": 37.6693,
+       "dv": 91.28
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 91.28,
+       "cdv": 91.28
+      }
+     ]
+    },
+    "measured": {
+     "pci": 34.04,
+     "rating": "Very Poor",
+     "max_cdv": 65.96,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 13.3785,
+       "density": 5.946,
+       "dv": 48.42
+      },
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 10.15,
+       "density": 4.5111,
+       "dv": 10.27
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 61.2274,
+       "density": 27.2122,
+       "dv": 43.29
+      }
+     ],
+     "iterations": [
+      {
+       "q": 3,
+       "tdv": 101.98,
+       "cdv": 64.05
+      },
+      {
+       "q": 2,
+       "tdv": 93.71,
+       "cdv": 65.96
+      },
+      {
+       "q": 1,
+       "tdv": 52.42,
+       "cdv": 52.42
+      }
+     ]
+    }
+   }
+  },
+  "U12": {
+   "lidar": {
+    "pci": 58.28,
+    "rating": "Fair",
+    "max_cdv": 41.72,
+    "deducts": [
+     {
+      "distress": "long_trans",
+      "severity": "medium",
+      "quantity": 31.1795,
+      "density": 23.6822,
+      "dv": 41.72
+     }
+    ],
+    "iterations": [
+     {
+      "q": 1,
+      "tdv": 41.72,
+      "cdv": 41.72
+     }
+    ]
+   },
+   "ai": {
+    "low": {
+     "pci": 71.1,
+     "rating": "Satisfactory",
+     "max_cdv": 28.9,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 40.9027,
+       "density": 31.0674,
+       "dv": 28.9
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 28.9,
+       "cdv": 28.9
+      }
+     ]
+    },
+    "medium": {
+     "pci": 55.2,
+     "rating": "Poor",
+     "max_cdv": 44.8,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 40.9027,
+       "density": 31.0674,
+       "dv": 44.8
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 44.8,
+       "cdv": 44.8
+      }
+     ]
+    },
+    "high": {
+     "pci": 12.43,
+     "rating": "Serious",
+     "max_cdv": 87.57,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 40.9027,
+       "density": 31.0674,
+       "dv": 87.57
+      }
+     ],
+     "iterations": [
+      {
+       "q": 1,
+       "tdv": 87.57,
+       "cdv": 87.57
+      }
+     ]
+    },
+    "measured": {
+     "pci": 33.87,
+     "rating": "Very Poor",
+     "max_cdv": 66.13,
+     "deducts": [
+      {
+       "distress": "long_trans",
+       "severity": "high",
+       "quantity": 8.9215,
+       "density": 6.7763,
+       "dv": 51.56
+      },
+      {
+       "distress": "long_trans",
+       "severity": "low",
+       "quantity": 4.1397,
+       "density": 3.1442,
+       "dv": 7.88
+      },
+      {
+       "distress": "long_trans",
+       "severity": "medium",
+       "quantity": 27.8415,
+       "density": 21.1469,
+       "dv": 40.43
+      }
+     ],
+     "iterations": [
+      {
+       "q": 3,
+       "tdv": 99.87,
+       "cdv": 62.92
+      },
+      {
+       "q": 2,
+       "tdv": 93.99,
+       "cdv": 66.13
+      },
+      {
+       "q": 1,
+       "tdv": 55.56,
+       "cdv": 55.56
+      }
+     ]
+    }
+   }
+  }
+ }
+}

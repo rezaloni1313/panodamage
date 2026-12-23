@@ -1,5 +1,5 @@
 DAMAGE MAP
-date 2026-12-17
+date 2026-12-23
 damages file: outputs/final/section2/damages/traditional/damages_clean.geojson
 title: Section 2 - Traditional workflow (LiDAR MMS + expert)
 
@@ -15,4 +15,4 @@ background (lidar-intensity): intensity; cloud files 1
 cloud points read 42,847,354, inside the corridor (25 m) 25,484,908, used for z 3,000,000 (random subsample, limit 3,000,000)
 files not read (outside the corridor): 0; files with a read error: 0
 damages with a z: 130; damages outside the cloud (nearest cloud point farther than 2 m, drawn on the dark background, z empty): 0
-time 33.0 s
+time 32.5 s

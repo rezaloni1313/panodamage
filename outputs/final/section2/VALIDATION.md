@@ -1,7 +1,7 @@
 # Section 2 - validation of the AI workflow
 
 Reference: the traditional workflow (LiDAR MMS + LiDAR360, expert), 127 cracks and 3 potholes; manholes not mapped.
-AI: 170 cracks, 0 potholes, 23 manholes (damages_clean.geojson, main road).
+AI: 215 cracks, 0 potholes, 23 manholes (damages_clean.geojson, main road).
 Made with `python scripts/validate_section.py outputs/final/section2 --dist 0.25 0.5 1.0` -> `validation.json`.
 
 ## 1. Damage detection against the LiDAR reference (map level)
@@ -10,37 +10,40 @@ An AI damage is correct when it lies within the given distance of an expert dama
 
 | Class | Distance allowed | Precision | Recall | F1 | AP |
 |---|---|---|---|---|---|
-| Cracks | 0.25 m | 0.93 | 0.92 | 0.93 | 0.89 |
-| **Cracks (main result)** | **0.5 m** | **0.95** | **0.94** | **0.94** | **0.92** |
-| Cracks | 1.0 m | 0.98 | 0.95 | 0.96 | 0.94 |
+| Cracks | 0.25 m | 0.89 | 0.94 | 0.91 | 0.91 |
+| **Cracks (main result)** | **0.5 m** | **0.93** | **0.95** | **0.94** | **0.93** |
+| Cracks | 1.0 m | 0.96 | 0.98 | 0.97 | 0.96 |
 | Potholes | any | none detected | 0.00 (0 of 3 found) | - | 0.00 |
 | Manholes | - | no reference | - | - | - |
 
 * **Precision**: the share of the AI cracks that the expert also has.
-* **Recall**: the share of the expert's cracks that the AI found (119 of 127 at 0.5 m).
+* **Recall**: the share of the expert's cracks that the AI found (121 of 127 at 0.5 m).
 * **F1**: precision and recall combined in one number.
 * **AP**: average precision, which also takes the confidence score of each AI crack into account.
 
-mAP over the classes with a reference (cracks, potholes): 0.45 at 0.25 m, 0.46 at 0.5 m, 0.47 at 1.0 m. It is
-pulled down by the 3 potholes, which the AI did not find; for cracks alone AP = 0.92 at 0.5 m.
+mAP over the classes with a reference (cracks, potholes): 0.45 at 0.25 m, 0.47 at 0.5 m, 0.48 at 1.0 m. It is
+pulled down by the 3 potholes, which the AI did not find; for cracks alone AP = 0.93 at 0.5 m.
 
-## 2. Repeatability (no reference needed)
+## 2. Multi-view consistency (same survey, no reference needed)
 
 | AI damages | Seen in >= 2 panoramas | Seen in >= 3 panoramas | Median panoramas |
 |---|---|---|---|
-| 193 | 69 % | 50 % | 2 |
+| 238 | 71 % | 48 % | 2 |
 
 ## 3. PCI (ASTM D6433, AI crack severity from the AI workflow) against LiDAR360
 
 | | AI severity (used) | Every AI crack medium |
 |---|---|---|
-| Section mean (area weighted) | LiDAR 46.8, AI 47.7 | LiDAR 46.8, AI 54.7 |
-| Whole units: bias / MAE | -0.3 / 6.1 | +7.0 / 10.3 |
-| Same class | 6 / 6 whole units | 4 / 6 |
+| Section mean (area weighted) | LiDAR 46.8, AI 47.2 | LiDAR 46.8, AI 52.1 |
+| Whole units: bias / MAE | -0.9 / 6.5 | +4.3 / 8.9 |
+| Same class | 5 / 6 whole units | 4 / 6 |
 
-Crack severity, AI vs expert, 117 matched cracks: same level 57 %, within one level 98 %, Cohen's kappa 0.08
-(`damages/ai/severity_vs_expert.json`). The AI rates far less crack length high (32 m vs 170 m) and more low
-(107 m vs 33 m); the PCI agrees because the unit totals balance, not because every crack matches.
+Crack severity, AI vs expert, 119 matched cracks: same level 50 %, within one level 96 %, Cohen's kappa -0.03
+(`damages/ai/severity_vs_expert.json`). The AI rates far less crack length high (22 m vs 170 m) and more low
+(138 m vs 33 m); the PCI agrees because the unit totals balance, not because every crack matches.
+
+With the expert's damages rated by the same PCI code as the AI (`pci_lidar_astm`), the section gets 27.9 against the
+AI's 47.2: same class 2 / 6, MAE 21.5.
 
 ## 4. Road mask on the rated carriageway (expert's sample units, 101 panoramas, 3-15 m)
 

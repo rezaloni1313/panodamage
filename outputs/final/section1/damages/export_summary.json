@@ -1,0 +1,32 @@
+{
+ "ai": {
+  "linear": 293,
+  "manhole": 24
+ },
+ "ai_from_damage_pipeline": 24,
+ "road_clip": {
+  "line_m_before": 4000.1,
+  "line_m_kept": 3740.5,
+  "crack_off_road": 40,
+  "area_off_road": 2
+ },
+ "damage_pipeline_off_road": [
+  {
+   "group": "manhole",
+   "x": 394242.02,
+   "y": 4990466.08,
+   "road_share": 0.019
+  },
+  {
+   "group": "manhole",
+   "x": 394361.33,
+   "y": 4990657.65,
+   "road_share": 0.0
+  }
+ ],
+ "yolo_potholes_dropped": [],
+ "traditional": {
+  "linear": 130
+ },
+ "reference_skipped": 0
+}

@@ -1,11 +1,16 @@
 # data, runs and results (large, and the panoramas show people and cars: keep them out of a public repo)
 data/
 outputs/*
-# published results: section 2 only (figures, tables, GeoJSON; no caches or logs)
+# published results: three sections (figures, tables, GeoJSON; no caches or logs)
 !outputs/final/
 outputs/final/*
+!outputs/final/section1/
 !outputs/final/section2/
-outputs/final/section2/*.log
+!outputs/final/section6_10_1/
+outputs/final/*/*.log
+# wide street views of these two sections stay local
+outputs/final/section1/figures/fig1_road_mask.png
+outputs/final/section6_10_1/figures/fig1_road_mask.png
 runs/
 *.las
 *.laz
@@ -23,6 +28,6 @@ venv/
 # fine-tuning on the survey data: not part of the method
 scripts/build_torino_finetune.py
 # street panoramas with the damages drawn, local test report, share-folder guide: kept off the public repository
-outputs/final/section2/panoramas/
+outputs/final/*/panoramas/
 tests/test_report.txt
 README_FIRST.md

@@ -16,7 +16,7 @@ DP_RUN="${DP_RUN:-$D/run_section2(circoscrizione 1)}"      # damage_pipeline.py 
 PCI_DIR="${PCI_DIR:-$SHARE/damage detection and pci(circoscrizione 1)/export2/2}"   # LiDAR360 PCI export
 REF="${REF:-$PCI_DIR/DamageRegion.shp}"                    # traditional distresses (v6: Distress*.shp)
 UNITS="${UNITS:-$PCI_DIR/DamageBlock.shp}"                 # sample units with PCI (v6: SampleUnit*.shp)
-RUN="${RUN:-outputs/lines2_baseline/$NAME}"                # panodamage infer run of the section
+RUN="${RUN:-outputs/final_runs/$NAME}"                    # panodamage infer run of the section
 PANO="${PANO:-260116_082847707.jpg}"                       # panorama for the road-mask figure
 PY="${PY:-python}"
 GPU_PY="${GPU_PY:-$PY}"                                    # python with CUDA torch + transformers (road masks)
@@ -58,7 +58,7 @@ done
 
 # 4. figures
 "$PY" scripts/section_figures.py --pano "$PANOS/$PANO" --mask "$ROAD_MASKS/${PANO%.*}_road.png" \
-    --detections "$RUN/detections.csv" --pano-dir "$PANOS" \
+    --detections "$RUN/detections.csv" --pano-dir "$PANOS" --damages "$OUT/damages/ai/damages_clean.geojson" \
     --map-trad "$OUT/map_traditional/map_schematic-light_single.png" --map-ai "$OUT/map_ai/map_schematic-light_single.png" \
     --pci-units "$OUT/pci/pci_units.geojson" --out-dir "$OUT/figures"
 # 5. validation against the traditional damages

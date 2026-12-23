@@ -104,7 +104,7 @@ def main() -> None:
     axis = road_axis([g for _, g, _, _ in ai + ref])
     shifts = [s * axis for s in (-25, -12, 12, 25)]
 
-    result = {"distances_m": a.dist, "groups": {}, "repeatability": {}}
+    result = {"distances_m": a.dist, "groups": {}, "multi_view_consistency": {}}
     for grp in GROUPS:
         det = [g for k, g, _, _ in ai if k == grp]
         sc = [s for k, _, s, _ in ai if k == grp]
@@ -122,7 +122,7 @@ def main() -> None:
         result.setdefault("mAP", {})[str(d)] = float(np.mean(aps)) if aps else None
 
     n = np.array([int(x) for _, _, _, x in ai if str(x).isdigit()])
-    result["repeatability"] = {"ai_damages": len(n), "seen_in_2plus_panoramas": float((n >= 2).mean()),
+    result["multi_view_consistency"] = {"ai_damages": len(n), "seen_in_2plus_panoramas": float((n >= 2).mean()),
                                "seen_in_3plus_panoramas": float((n >= 3).mean()), "median_panoramas": float(np.median(n))}
     out = a.out or a.section_dir / "validation.json"
     out.write_text(json.dumps(result, indent=1), encoding="utf-8")

@@ -76,6 +76,27 @@ def _crop_43(img, box, margin=0.6, min_w=700):
     return img[Y0:Y1, X0:X1].copy(), X0, Y0
 
 
+def final_only(dets, damages):
+    """Detections that belong to a final damage: position inside a final crack, or within 1 m of a final manhole.
+    Raw detections the export removed (off the road, on parked cars) must not reach the figure."""
+    import json
+
+    import shapely
+    from shapely.geometry import shape
+    feats = json.loads(Path(damages).read_text(encoding="utf-8"))["features"]
+    geo = {"crack": [], "manhole": [], "pothole": []}
+    for f in feats:
+        geo[{"linear": "crack", "alligator": "crack"}.get(f["properties"]["group"], f["properties"]["group"])].append(
+            shape(f["geometry"]))
+    d = dets[dets.x.notna() & dets.y.notna() & (dets.distance_m <= 12)]
+    pts = shapely.points(d.x.to_numpy(float), d.y.to_numpy(float))
+    keep = np.zeros(len(d), bool)
+    for typ, gs in geo.items():
+        if gs:
+            keep |= (d.damage_type == typ).to_numpy() & shapely.dwithin(pts, shapely.union_all(gs), 0.0 if typ == "crack" else 1.0)
+    return d[keep]
+
+
 def fig_damage_photos(pano_dir, dets, out, n_crack=5, n_manhole=1):
     """Article-style grid of damages found by the AI workflow: crops of the panoramas around the detection box,
     one damage per frame, highest scores first; cracks of every type are labelled "Crack"."""
@@ -171,6 +192,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pano"); ap.add_argument("--mask"); ap.add_argument("--detections")
     ap.add_argument("--pano-dir", help="panorama folder, for the damage photos (fig5)")
+    ap.add_argument("--damages", help="final AI damages_clean.geojson: fig5 then shows only detections kept in it")
     ap.add_argument("--map-trad"); ap.add_argument("--map-ai")
     ap.add_argument("--pci-units"); ap.add_argument("--traj")
     ap.add_argument("--class-strip", action="store_true", help="also the older PCI class strip and per-unit chart")
@@ -180,7 +202,10 @@ def main():
     if a.pano:
         fig_road_mask(a.pano, a.mask, os.path.join(a.out_dir, "fig1_road_mask.png"))
     if a.detections and a.pano_dir:
-        fig_damage_photos(a.pano_dir, pd.read_csv(a.detections), os.path.join(a.out_dir, "fig5_damage_photos.png"))
+        dets = pd.read_csv(a.detections)
+        if a.damages:
+            dets = final_only(dets, a.damages)
+        fig_damage_photos(a.pano_dir, dets, os.path.join(a.out_dir, "fig5_damage_photos.png"))
     if a.map_trad:
         fig_maps(a.map_trad, a.map_ai, os.path.join(a.out_dir, "fig2_damage_maps.png"))
     if a.pci_units:

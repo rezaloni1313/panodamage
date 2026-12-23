@@ -23,15 +23,15 @@ Away from the two junctions the final mask puts 0.6 % of its road off the carria
 of the side streets at the junctions, which are asphalt but outside the expert's units.
 
 Every crack line is then cut to the road point by point in its own panorama (`panodamage/roadclip.py`), and the
-potholes / manholes of damage_pipeline.py are kept only when at least half of them is road: 44 m of crack line, 8
-cracks and 1 manhole off the road were removed. 3 cracks remain outside the expert's units, on the road just before
-the first unit.
+potholes / manholes of damage_pipeline.py are kept only when at least half of them is road. Before repeated detections
+are merged, this removed 119 m of 2890 m of detected crack line (23 line detections completely), 2 alligator areas and
+1 manhole.
 
 ## Damages on the main road (5 m from the trajectory)
 
 | | Traditional (LiDAR MMS + expert) | AI (panoramas + YOLO) |
 |---|---|---|
-| Cracks (alligator, longitudinal, transverse) | 123 | 163 |
+| Cracks (alligator, longitudinal, transverse) | 123 | 206 |
 | Potholes | 3 | 0 |
 | Manholes | not mapped | 22 |
 
@@ -44,31 +44,36 @@ are not used. As in LiDAR360, medium is the default:
   pixel 3.4 mm) is below 2 panorama pixels: a line with no visible opening;
 * high: the crack lies in network cracking (at least half of the detector's boxes in it are alligator_crack, ASTM
   "surrounded by medium / high random cracking"), or opening > 75 mm, or severely broken edges;
-* medium: every other crack, also those no panorama sees close enough (2.5-7 m) to measure (73 of 170).
+* medium: every other crack, also those no panorama sees close enough (2.5-7 m) to measure (93 of 215).
 
 | | Low | Medium | High |
 |---|---|---|---|
-| AI cracks (number) | 28 | 133 | 9 |
-| AI crack length (m) | 107 | 350 | 32 |
+| AI cracks (number) | 37 | 170 | 8 |
+| AI crack length (m) | 138 | 438 | 22 |
 | Expert crack length (m) | 33 | 253 | 170 |
 
-Crack by crack the two still differ (same level 57 %, within one level 98 %); the AI rates fewer cracks high.
+Crack by crack the two do not agree better than by luck (same level 50 %, Cohen's kappa -0.03); the AI rates far less
+crack length high. The severity of single cracks is therefore not validated.
 
 ## PCI per sample unit
 
 | Unit | Traditional (LiDAR360) | AI (ASTM D6433, AI severity) |
 |---|---|---|
-| U1 | 63.9 Degraded | 54.6 Degraded |
-| U2 | 57.0 Degraded | 64.0 Degraded |
-| U3 | 47.7 Degraded | 53.5 Degraded |
-| U4 | 36.3 More degraded | 30.4 More degraded |
-| U5 | 31.4 More degraded | 36.2 More degraded |
-| U6 | 50.0 Degraded | 46.1 Degraded |
+| U1 | 63.9 Degraded | 52.1 Degraded |
+| U2 | 57.0 Degraded | 58.0 Degraded |
+| U3 | 47.7 Degraded | 52.4 Degraded |
+| U4 | 36.3 More degraded | 33.8 More degraded |
+| U5 | 31.4 More degraded | 42.6 Degraded |
+| U6 | 50.0 Degraded | 42.2 Degraded |
 | U7 (53 m2) | 22.2 More degraded | 55.4 Degraded |
 
-Section mean (area weighted): traditional 46.8, AI 47.7 (every AI crack medium: 54.7; all low ... all high:
-70.5 ... 11.8). Whole units: same class 6 / 6, mean difference -0.3, mean absolute difference 6.1
-(every AI crack medium: 4 / 6, +7.0, 10.3).
+Section mean (area weighted): traditional 46.8, AI 47.2 (every AI crack medium: 52.1; all low ... all high:
+68.0 ... 7.2). Whole units: same class 5 / 6, mean difference -0.9, mean absolute difference 6.5
+(every AI crack medium: 4 / 6, +4.3, 8.9).
+
+With the expert's damages rated by the same PCI code as the AI, the section gets 27.9 instead of LiDAR360's 46.8 (AI
+47.2; same class 2 / 6, mean absolute difference 21.5). The agreement with LiDAR360 is therefore not proof that the
+damages themselves carry the same weight.
 
 Classes: 0-40 more degraded (red), 40-65 degraded (orange), 65-80 moderate (yellow), 80-100 good (green).
 
