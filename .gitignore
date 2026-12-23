@@ -29,5 +29,6 @@ venv/
 scripts/build_torino_finetune.py
 # street panoramas with the damages drawn, local test report, share-folder guide: kept off the public repository
 outputs/final/*/panoramas/
+outputs/final/*/potholes/
 tests/test_report.txt
 README_FIRST.md

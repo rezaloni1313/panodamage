@@ -44,6 +44,14 @@ fi
     --pano-dir "$PANOS" --traj "$TRAJ" --lidar-grid "${LIDAR_GRID:-$LAS}" --vehicle-mask "$VEH" --reference "$REF" \
     ${SEV_CACHE:+--cache-dir "$SEV_CACHE"}
 
+# 1c. potholes from the LiDAR depth and YOLO, low / medium / high by depth and diameter. They count only after a person
+#     wrote "yes" in $OUT/potholes/review.csv (photos: sheet_*.jpg); then run this script again. LIDAR_POTHOLES=0: off
+if [ "${LIDAR_POTHOLES:-1}" != 0 ]; then
+    "$PY" scripts/lidar_potholes.py --las "$LAS" --run "$RUN" --road-masks "$ROAD_MASKS" --camera-height "$CAM_H" \
+        --damages "$OUT/damages/ai/damages_clean.geojson" --pano-dir "$PANOS" --out-dir "$OUT/potholes" ${POT_GRID:+--grid "$POT_GRID"}
+    "$PY" scripts/lidar_potholes.py --apply --damages "$OUT/damages/ai/damages_clean.geojson" --out-dir "$OUT/potholes"
+fi
+
 # 2. damage maps (style of damage_pipeline.py damage-map, --paper legend and header)
 for w in traditional ai; do
   if [ $w = ai ]; then T="$TITLE - AI workflow (panoramas + YOLO)"; else T="$TITLE - Traditional workflow (LiDAR MMS + expert)"; fi

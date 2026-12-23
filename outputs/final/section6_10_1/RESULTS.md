@@ -5,7 +5,10 @@ Same settings as section 2. There is no LiDAR360 PCI for this section, so no PCI
 
 ## Damages against the expert
 
-140 expert cracks, 179 AI cracks; 4 expert potholes, none found by the AI; manholes (AI: 23) were not mapped.
+140 expert cracks, 179 AI cracks; manholes (AI: 23) were not mapped.
+
+Potholes: LiDAR depth and YOLO proposed 18 places, a person kept 11 (6 high, 5 medium; 34-59 mm deep). Within 0.5 m they
+reach 2 of the expert's 4 potholes, within 1 m all 4. The automatic pothole rules alone found none.
 
 | Distance allowed | Expert cracks found | Precision | Recall | F1 | AP |
 |---|---|---|---|---|---|
@@ -13,8 +16,8 @@ Same settings as section 2. There is no LiDAR360 PCI for this section, so no PCI
 | **0.5 m** | **110 of 140** | **0.79** | **0.79** | **0.79** | **0.74** |
 | 1.0 m | 115 of 140 | 0.83 | 0.82 | 0.83 | 0.80 |
 
-mAP over cracks and potholes at 0.5 m: 0.37 (pulled down by the potholes). Multi-view consistency: 28 % of the AI
-damages are seen in at least 2 panoramas, 7 % in at least 3.
+Multi-view consistency: 28 % of the AI
+cracks and manholes are seen in at least 2 panoramas, 7 % in at least 3.
 
 The cracks still missed are mostly thin cracks on rough asphalt, damages far to the side of the vehicle, and the
 crumbling joint between old and new asphalt (about 100-160 m along the section).

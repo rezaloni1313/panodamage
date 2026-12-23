@@ -32,8 +32,23 @@ are merged, this removed 119 m of 2890 m of detected crack line (23 line detecti
 | | Traditional (LiDAR MMS + expert) | AI (panoramas + YOLO) |
 |---|---|---|
 | Cracks (alligator, longitudinal, transverse) | 123 | 206 |
-| Potholes | 3 | 0 |
+| Potholes (AI: confirmed by a person) | 3 | 5 |
 | Manholes | not mapped | 22 |
+
+## Potholes
+
+`scripts/lidar_potholes.py` found 9 places by LiDAR depth or YOLO; a person kept 5. Two of the expert's 3 potholes are
+among them (within 0.5 m), both with the expert's severity. Severity by depth and width (see the README):
+
+| Depth | Width | Severity | Found by |
+|---|---|---|---|
+| 29 mm | 0.29 m | medium | LiDAR |
+| 34 mm | 0.52 m | high | LiDAR + YOLO |
+| 32 mm | 0.34 m | medium | LiDAR |
+| flat | - | low (set by rule) | YOLO |
+| flat | - | low (set by rule) | YOLO |
+
+The two flat ones may be filled patches.
 
 ## Crack severity (AI workflow only)
 
@@ -60,19 +75,19 @@ crack length high. The severity of single cracks is therefore not validated.
 | Unit | Traditional (LiDAR360) | AI (ASTM D6433, AI severity) |
 |---|---|---|
 | U1 | 63.9 Degraded | 52.1 Degraded |
-| U2 | 57.0 Degraded | 58.0 Degraded |
-| U3 | 47.7 Degraded | 52.4 Degraded |
-| U4 | 36.3 More degraded | 33.8 More degraded |
+| U2 | 57.0 Degraded | 35.1 More degraded |
+| U3 | 47.7 Degraded | 50.4 Degraded |
+| U4 | 36.3 More degraded | 32.8 More degraded |
 | U5 | 31.4 More degraded | 42.6 Degraded |
-| U6 | 50.0 Degraded | 42.2 Degraded |
+| U6 | 50.0 Degraded | 37.0 More degraded |
 | U7 (53 m2) | 22.2 More degraded | 55.4 Degraded |
 
-Section mean (area weighted): traditional 46.8, AI 47.2 (every AI crack medium: 52.1; all low ... all high:
-68.0 ... 7.2). Whole units: same class 5 / 6, mean difference -0.9, mean absolute difference 6.5
-(every AI crack medium: 4 / 6, +4.3, 8.9).
+Section mean (area weighted): traditional 46.8, AI 42.2 (every AI damage medium: 49.6; all low ... all high:
+66.0 ... 5.9). Whole units: same class 3 / 6, mean difference -6.1, mean absolute difference 10.7
+(every AI damage medium: 4 / 6, +1.6, 9.6). Without the potholes the AI gets 47.2 (5 / 6, -0.9, 6.5).
 
 With the expert's damages rated by the same PCI code as the AI, the section gets 27.9 instead of LiDAR360's 46.8 (AI
-47.2; same class 2 / 6, mean absolute difference 21.5). The agreement with LiDAR360 is therefore not proof that the
+42.2; same class 4 / 6, mean absolute difference 16.3). The agreement with LiDAR360 is therefore not proof that the
 damages themselves carry the same weight.
 
 Classes: 0-40 more degraded (red), 40-65 degraded (orange), 65-80 moderate (yellow), 80-100 good (green).

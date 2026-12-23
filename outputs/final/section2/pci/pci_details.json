@@ -201,9 +201,9 @@
    },
    "ai": {
     "low": {
-     "pci": 71.29,
-     "rating": "Satisfactory",
-     "max_cdv": 28.71,
+     "pci": 64.5,
+     "rating": "Fair",
+     "max_cdv": 35.5,
      "deducts": [
       {
        "distress": "long_trans",
@@ -211,20 +211,32 @@
        "quantity": 68.7863,
        "density": 30.5721,
        "dv": 28.71
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 2.0,
+       "density": 0.0826,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 48.16,
+       "cdv": 35.5
+      },
+      {
        "q": 1,
-       "tdv": 28.71,
-       "cdv": 28.71
+       "tdv": 30.71,
+       "cdv": 30.71
       }
      ]
     },
     "medium": {
-     "pci": 55.39,
+     "pci": 45.45,
      "rating": "Poor",
-     "max_cdv": 44.61,
+     "max_cdv": 54.55,
      "deducts": [
       {
        "distress": "long_trans",
@@ -232,20 +244,32 @@
        "quantity": 68.7863,
        "density": 30.5721,
        "dv": 44.61
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 2.0,
+       "density": 0.0826,
+       "dv": 31.32
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 75.94,
+       "cdv": 54.55
+      },
+      {
        "q": 1,
-       "tdv": 44.61,
-       "cdv": 44.61
+       "tdv": 46.61,
+       "cdv": 46.61
       }
      ]
     },
     "high": {
-     "pci": 12.74,
-     "rating": "Serious",
-     "max_cdv": 87.26,
+     "pci": 10.46,
+     "rating": "Failed",
+     "max_cdv": 89.54,
      "deducts": [
       {
        "distress": "long_trans",
@@ -253,20 +277,32 @@
        "quantity": 68.7863,
        "density": 30.5721,
        "dv": 87.26
+      },
+      {
+       "distress": "pothole",
+       "severity": "high",
+       "quantity": 2.0,
+       "density": 0.0826,
+       "dv": 51.68
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 138.95,
+       "cdv": 89.54
+      },
+      {
        "q": 1,
-       "tdv": 87.26,
-       "cdv": 87.26
+       "tdv": 89.26,
+       "cdv": 89.26
       }
      ]
     },
     "measured": {
-     "pci": 58.04,
-     "rating": "Fair",
-     "max_cdv": 41.96,
+     "pci": 35.11,
+     "rating": "Very Poor",
+     "max_cdv": 64.89,
      "deducts": [
       {
        "distress": "long_trans",
@@ -281,18 +317,42 @@
        "quantity": 45.6239,
        "density": 20.2776,
        "dv": 39.96
+      },
+      {
+       "distress": "pothole",
+       "severity": "high",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 38.22
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 4,
+       "tdv": 114.62,
+       "cdv": 64.89
+      },
+      {
+       "q": 3,
+       "tdv": 99.62,
+       "cdv": 62.77
+      },
+      {
        "q": 2,
-       "tdv": 56.96,
-       "cdv": 41.63
+       "tdv": 82.17,
+       "cdv": 58.77
       },
       {
        "q": 1,
-       "tdv": 41.96,
-       "cdv": 41.96
+       "tdv": 45.96,
+       "cdv": 45.96
       }
      ]
     }
@@ -358,9 +418,9 @@
    },
    "ai": {
     "low": {
-     "pci": 66.92,
+     "pci": 64.92,
      "rating": "Fair",
-     "max_cdv": 33.08,
+     "max_cdv": 35.08,
      "deducts": [
       {
        "distress": "long_trans",
@@ -368,20 +428,32 @@
        "quantity": 101.0398,
        "density": 44.909,
        "dv": 33.08
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 11.27
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 44.35,
+       "cdv": 32.61
+      },
+      {
        "q": 1,
-       "tdv": 33.08,
-       "cdv": 33.08
+       "tdv": 35.08,
+       "cdv": 35.08
       }
      ]
     },
     "medium": {
-     "pci": 51.02,
+     "pci": 49.02,
      "rating": "Poor",
-     "max_cdv": 48.98,
+     "max_cdv": 50.98,
      "deducts": [
       {
        "distress": "long_trans",
@@ -389,20 +461,32 @@
        "quantity": 101.0398,
        "density": 44.909,
        "dv": 48.98
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 68.42,
+       "cdv": 49.34
+      },
+      {
        "q": 1,
-       "tdv": 48.98,
-       "cdv": 48.98
+       "tdv": 50.98,
+       "cdv": 50.98
       }
      ]
     },
     "high": {
-     "pci": 5.34,
+     "pci": 3.34,
      "rating": "Failed",
-     "max_cdv": 94.66,
+     "max_cdv": 96.66,
      "deducts": [
       {
        "distress": "long_trans",
@@ -410,20 +494,32 @@
        "quantity": 101.0398,
        "density": 44.909,
        "dv": 94.66
+      },
+      {
+       "distress": "pothole",
+       "severity": "high",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 38.22
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 113.4,
+       "cdv": 77.2
+      },
+      {
        "q": 1,
-       "tdv": 94.66,
-       "cdv": 94.66
+       "tdv": 96.66,
+       "cdv": 96.66
       }
      ]
     },
     "measured": {
-     "pci": 52.44,
+     "pci": 50.44,
      "rating": "Poor",
-     "max_cdv": 47.56,
+     "max_cdv": 49.56,
      "deducts": [
       {
        "distress": "long_trans",
@@ -438,18 +534,30 @@
        "quantity": 74.7696,
        "density": 33.2327,
        "dv": 45.56
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 11.27
       }
      ],
      "iterations": [
       {
+       "q": 3,
+       "tdv": 75.15,
+       "cdv": 47.84
+      },
+      {
        "q": 2,
-       "tdv": 63.87,
-       "cdv": 46.29
+       "tdv": 65.87,
+       "cdv": 47.63
       },
       {
        "q": 1,
-       "tdv": 47.56,
-       "cdv": 47.56
+       "tdv": 49.56,
+       "cdv": 49.56
       }
      ]
     }
@@ -510,9 +618,9 @@
    },
    "ai": {
     "low": {
-     "pci": 66.06,
+     "pci": 64.06,
      "rating": "Fair",
-     "max_cdv": 33.94,
+     "max_cdv": 35.94,
      "deducts": [
       {
        "distress": "long_trans",
@@ -520,20 +628,32 @@
        "quantity": 109.0182,
        "density": 48.4525,
        "dv": 33.94
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 11.27
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 45.21,
+       "cdv": 33.26
+      },
+      {
        "q": 1,
-       "tdv": 33.94,
-       "cdv": 33.94
+       "tdv": 35.94,
+       "cdv": 35.94
       }
      ]
     },
     "medium": {
-     "pci": 50.16,
+     "pci": 48.16,
      "rating": "Poor",
-     "max_cdv": 49.84,
+     "max_cdv": 51.84,
      "deducts": [
       {
        "distress": "long_trans",
@@ -541,20 +661,32 @@
        "quantity": 109.0182,
        "density": 48.4525,
        "dv": 49.84
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 69.28,
+       "cdv": 49.92
+      },
+      {
        "q": 1,
-       "tdv": 49.84,
-       "cdv": 49.84
+       "tdv": 51.84,
+       "cdv": 51.84
       }
      ]
     },
     "high": {
-     "pci": 3.88,
+     "pci": 1.88,
      "rating": "Failed",
-     "max_cdv": 96.12,
+     "max_cdv": 98.12,
      "deducts": [
       {
        "distress": "long_trans",
@@ -562,20 +694,32 @@
        "quantity": 109.0182,
        "density": 48.4525,
        "dv": 96.12
+      },
+      {
+       "distress": "pothole",
+       "severity": "high",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 38.22
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 109.73,
+       "cdv": 75.25
+      },
+      {
        "q": 1,
-       "tdv": 96.12,
-       "cdv": 96.12
+       "tdv": 98.12,
+       "cdv": 98.12
       }
      ]
     },
     "measured": {
-     "pci": 33.83,
+     "pci": 32.77,
      "rating": "Very Poor",
-     "max_cdv": 66.17,
+     "max_cdv": 67.23,
      "deducts": [
       {
        "distress": "long_trans",
@@ -597,23 +741,35 @@
        "quantity": 74.9134,
        "density": 33.2948,
        "dv": 45.58
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 11.27
       }
      ],
      "iterations": [
       {
+       "q": 4,
+       "tdv": 117.25,
+       "cdv": 66.32
+      },
+      {
        "q": 3,
-       "tdv": 105.98,
-       "cdv": 66.17
+       "tdv": 107.98,
+       "cdv": 67.23
       },
       {
        "q": 2,
-       "tdv": 90.93,
-       "cdv": 64.27
+       "tdv": 92.93,
+       "cdv": 65.49
       },
       {
        "q": 1,
-       "tdv": 49.58,
-       "cdv": 49.58
+       "tdv": 51.58,
+       "cdv": 51.58
       }
      ]
     }
@@ -843,9 +999,9 @@
    },
    "ai": {
     "low": {
-     "pci": 69.97,
+     "pci": 67.97,
      "rating": "Fair",
-     "max_cdv": 30.03,
+     "max_cdv": 32.03,
      "deducts": [
       {
        "distress": "long_trans",
@@ -853,20 +1009,32 @@
        "quantity": 77.2155,
        "density": 34.3188,
        "dv": 30.03
+      },
+      {
+       "distress": "pothole",
+       "severity": "low",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 11.27
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 41.3,
+       "cdv": 30.29
+      },
+      {
        "q": 1,
-       "tdv": 30.03,
-       "cdv": 30.03
+       "tdv": 32.03,
+       "cdv": 32.03
       }
      ]
     },
     "medium": {
-     "pci": 54.07,
+     "pci": 52.07,
      "rating": "Poor",
-     "max_cdv": 45.93,
+     "max_cdv": 47.93,
      "deducts": [
       {
        "distress": "long_trans",
@@ -874,20 +1042,32 @@
        "quantity": 77.2155,
        "density": 34.3188,
        "dv": 45.93
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 65.37,
+       "cdv": 47.3
+      },
+      {
        "q": 1,
-       "tdv": 45.93,
-       "cdv": 45.93
+       "tdv": 47.93,
+       "cdv": 47.93
       }
      ]
     },
     "high": {
-     "pci": 10.51,
+     "pci": 8.51,
      "rating": "Failed",
-     "max_cdv": 89.49,
+     "max_cdv": 91.49,
      "deducts": [
       {
        "distress": "long_trans",
@@ -895,20 +1075,32 @@
        "quantity": 77.2155,
        "density": 34.3188,
        "dv": 89.49
+      },
+      {
+       "distress": "pothole",
+       "severity": "high",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 38.22
       }
      ],
      "iterations": [
       {
+       "q": 2,
+       "tdv": 126.38,
+       "cdv": 83.83
+      },
+      {
        "q": 1,
-       "tdv": 89.49,
-       "cdv": 89.49
+       "tdv": 91.49,
+       "cdv": 91.49
       }
      ]
     },
     "measured": {
-     "pci": 42.19,
-     "rating": "Poor",
-     "max_cdv": 57.81,
+     "pci": 36.95,
+     "rating": "Very Poor",
+     "max_cdv": 63.05,
      "deducts": [
       {
        "distress": "long_trans",
@@ -930,23 +1122,35 @@
        "quantity": 59.2425,
        "density": 26.3306,
        "dv": 42.92
+      },
+      {
+       "distress": "pothole",
+       "severity": "medium",
+       "quantity": 1.0,
+       "density": 0.0413,
+       "dv": 19.44
       }
      ],
      "iterations": [
       {
+       "q": 4,
+       "tdv": 108.63,
+       "cdv": 61.62
+      },
+      {
        "q": 3,
-       "tdv": 89.18,
-       "cdv": 56.39
+       "tdv": 100.09,
+       "cdv": 63.05
       },
       {
        "q": 2,
-       "tdv": 80.64,
-       "cdv": 57.81
+       "tdv": 82.64,
+       "cdv": 59.07
       },
       {
        "q": 1,
-       "tdv": 46.92,
-       "cdv": 46.92
+       "tdv": 48.92,
+       "cdv": 48.92
       }
      ]
     }

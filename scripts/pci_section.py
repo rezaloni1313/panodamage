@@ -89,7 +89,8 @@ def unit_table(units: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
 
 def quantities(units: gpd.GeoDataFrame, dam: gpd.GeoDataFrame) -> list:
     """{(distress, severity): quantity} per unit. dam needs columns distress, severity, length_m, area_m2.
-    Length and area are shared by area fraction; a pothole counts once, in the unit holding its centroid."""
+    Length and area are shared by area fraction; a pothole counts once (or its ``count``), in the unit holding its
+    centroid."""
     out = [defaultdict(float) for _ in range(len(units))]
     if dam.empty:
         return out
@@ -101,7 +102,8 @@ def quantities(units: gpd.GeoDataFrame, dam: gpd.GeoDataFrame) -> list:
         if d.distress == "pothole":
             c = g.representative_point()
             for i in tree.query(c, predicate="intersects"):
-                out[i][("pothole", d.severity)] += 1.0
+                n = d.get("count")                        # wider than 750 mm: area / 0.5 m2 (panodamage/potholes.py)
+                out[i][("pothole", d.severity)] += float(n) if isinstance(n, (int, float)) and n > 0 else 1.0
                 break
             continue
         a = g.area

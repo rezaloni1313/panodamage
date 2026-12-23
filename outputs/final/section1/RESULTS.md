@@ -4,7 +4,9 @@ Road length (vehicle trajectory): 254 m. 12 LiDAR360 sample units, 10 of them wh
 
 ## Cracks against the expert
 
-130 expert cracks, 293 AI cracks. The expert mapped no potholes, the AI found none; manholes (AI: 24) were not mapped.
+130 expert cracks, 293 AI cracks. The expert mapped no potholes; LiDAR depth and YOLO proposed 7
+places and a person kept 1 (34 mm deep, 0.30 m wide, medium). It lies 0.25 m outside the PCI units, so it does not count
+in the PCI. Manholes (AI: 24) were not mapped.
 
 | Distance allowed | Expert cracks found | Precision | Recall | F1 | AP |
 |---|---|---|---|---|---|

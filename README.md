@@ -39,13 +39,16 @@ mapping in LiDAR360) on the same roads. A crack counts as found when the other w
 | Expert cracks found | **129 of 130** | **121 of 127** | **110 of 140** |
 | Precision / recall | 0.84 / 0.99 | 0.93 / 0.95 | 0.79 / 0.79 |
 | **F1** / AP | **0.91** / 0.94 | **0.94** / 0.93 | **0.79** / 0.74 |
-| Expert potholes found | none to find | **0 of 3** | **0 of 4** |
-| Section PCI, AI (LiDAR360) | 51.4 (63.0) | 47.2 (46.8) | no LiDAR360 PCI |
-| PCI per whole unit: mean difference | 11.3 | 6.5 | - |
-| PCI per whole unit: same class | 3 of 10 | 5 of 6 | - |
+| Potholes confirmed by a person (LiDAR + YOLO) | 1 | 5 | 11 |
+| Expert potholes among them | none to find | 2 of 3 | 2 of 4 |
+| Section PCI, AI (LiDAR360) | 51.4 (63.0) | 42.2 (46.8) | no LiDAR360 PCI |
+| PCI per whole unit: mean difference | 11.3 | 10.7 | - |
+| PCI per whole unit: same class | 3 of 10 | 3 of 6 | - |
 
 Cracks agree well on sections 1 and 2 and less on 6_10_1, a very degraded road with a photo every 4 m instead of 2 m.
-Potholes are the main weakness. The settings were chosen on these three sections, so none of them is an independent test.
+The cracks are fully automatic; the potholes are not: LiDAR depth and YOLO propose places (34 in the three sections) and a
+person kept 17 ([how it works](#potholes-lidar-depth-severity-and-a-check-by-a-person)). Without them the section 2 PCI is
+47.2 (mean difference 6.5, same class 5 of 6): the closer match was partly there because potholes were missing. The settings were chosen on these three sections, so none of them is an independent test.
 
 **Section 2, PCI per sample unit**, traditional above AI (U7 is a 53 m² end piece and is not in the PCI scores):
 
@@ -222,9 +225,10 @@ crack length is capped by the crack's ground footprint.
 
 ## 8. Paper workflow: traditional (LiDAR MMS + expert) vs AI (panoramas + YOLO)
 
-The traditional workflow (LiDAR360 / LiMMP, expert check) is the reference. The AI workflow uses only the
-panoramas: the RDD2022 YOLO detector + the machine-learning verifier (not the Torino fine-tuned model), the
-photo road mask, and the pothole / manhole rules of `third_party/damage_pipeline.py`.
+The traditional workflow (LiDAR360 / LiMMP, expert check) is the reference. The AI workflow finds
+cracks in the panoramas only: the RDD2022 YOLO detector + the machine-learning verifier (not the Torino fine-tuned
+model) and the photo road mask; manholes follow the rules of `third_party/damage_pipeline.py`. LiDAR gives it the road
+height (crack severity) and the depth of potholes, which a person confirms.
 
 One command builds every result of a section (damage maps of both workflows, PCI, figures); the paths are
 variables at the top of the script (default: section 2):
@@ -239,7 +243,7 @@ bash scripts/run_section_final.sh
 | Damage maps (style of `damage_pipeline.py damage-map`, `--paper`) | `third_party/damage_pipeline.py` | `map_{traditional,ai}/map_schematic-light_single.png` |
 | PCI per sample unit (ASTM D6433) | `panodamage/pci.py`, `scripts/pci_section.py` | `pci/pci_units.csv`, `.geojson`, `pci_details.json`, `pci_summary.json` |
 | Figures: road mask, damage maps, PCI map of the sample units, crack severity map, damage photos | `scripts/section_figures.py` | `figures/fig1..fig6*.png` |
-| Validation against the LiDAR damages: precision, recall, F1, AP / mAP, chance level | `scripts/validate_section.py` | `validation.json` |
+| Validation against the LiDAR damages: precision, recall, F1, AP / mAP | `scripts/validate_section.py` | `validation.json` |
 | Other PCI figure styles | `scripts/pci_styles.py` | `figures/pci_options/` |
 | Severity of every AI crack from the AI workflow only (crack opening in the full-resolution panoramas + the detector's alligator class, ASTM D6433 rules, medium by default) | `scripts/crack_severity.py` | `damages/ai/crack_severity.json` |
 | Road masks: Mask2Former (Vistas) + the parked-car rule of damage_pipeline.py + curb line carried across gaps, road connected to the van | `scripts/road_mask_vistas.py` | `<stem>_road.png` (255 road / 0 not / 128 unseen) |
@@ -303,6 +307,7 @@ Each was run on section 2 and scored against the expert (cracks within 0.5 m; PC
 sample units). All rows except the final one used the earlier detector limit (`conf: 0.10`). The final limit
 (`conf: 0.03`) lets the verifier judge faint detections too: it finds more of the expert's cracks on all three sections
 (section 1: 122 to 129 of 130, section 2: 119 to 121 of 127, section 6_10_1: 94 to 110 of 140) with nearly the same PCI.
+The whole table is without the confirmed potholes.
 
 | Option | How to use it | Cracks found (127) / F1 | PCI MAE / same class |
 |---|---|---|---|
@@ -370,6 +375,25 @@ tests/           geometry, fusion, measurement, verifier, end-to-end on syntheti
 * Crack width below about 1 px in the view cannot be resolved. Use higher `views.size` for hairline cracks.
 * Detection quality depends on your labelled data. Train and evaluate on imagery from your own
   camera, season and road type.
+
+## Potholes: LiDAR depth, severity and a check by a person
+
+`scripts/lidar_potholes.py` (step 1c of `run_section_final.sh`) looks for hollows in the LiDAR road surface, adds the
+potholes YOLO sees in at least 3 panoramas, and leaves out manholes, curbs and places off the road. Depth is measured
+below a plane fitted to the road around the hole, and the severity follows the PCI table
+([FAA PAVEAIR guide](https://faapaveair.faa.gov/Help/Documents/levelsofseverityforpotholes.htm)):
+
+| Depth | 100-200 mm wide | 200-450 mm | 450-750 mm |
+|---|---|---|---|
+| 13-25 mm | low | low | medium |
+| 25-50 mm | low | medium | high |
+| over 50 mm | medium | medium | high |
+
+Wider than 750 mm: medium up to 25 mm deep, high if deeper, counted as area / 0.5 m2. Many places found this way are
+not potholes, so nothing counts until a person writes `yes` in `potholes/review.csv` (photos: `sheet_*.jpg`) and runs
+the section again. In the published results 17 of the 34 places found were kept: 1 in section
+1 (just outside the PCI units), 5 in section 2 and 11 in section 6_10_1. A confirmed place that is flat in the LiDAR is
+rated low (2 in section 2, possibly filled patches). The rules were set on these three sections.
 
 ## Published results
 

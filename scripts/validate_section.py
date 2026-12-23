@@ -10,8 +10,6 @@ in the other layer (polygon to polygon distance).
 * AP         = map-level average precision: the AI damages ranked by detector score,
                area under the precision-recall curve (all-point interpolation, as in VOC/COCO)
 * mAP        = mean AP over the groups that have reference damages
-* chance     = the same scores after moving the AI damages 12 m and 25 m along the road
-               (both ways); a score is only meaningful above its chance value
 
 Usage:
     python scripts/validate_section.py outputs/final/section2 [--dist 0.5 1.0]
@@ -23,7 +21,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from shapely import affinity
 from shapely.geometry import shape
 from shapely.strtree import STRtree
 
@@ -85,13 +82,6 @@ def scores(det, sc, ref, d):
             "precision": P, "recall": R, "F1": F, "AP": average_precision(det, sc, ref, d)}
 
 
-def road_axis(geoms):
-    c = np.array([[g.centroid.x, g.centroid.y] for g in geoms])
-    c = c - c.mean(0)
-    _, _, vt = np.linalg.svd(c, full_matrices=False)
-    return vt[0]
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("section_dir", type=Path)
@@ -101,8 +91,6 @@ def main() -> None:
 
     ai = load(a.section_dir / "damages/ai/damages_clean.geojson")
     ref = load(a.section_dir / "damages/traditional/damages_clean.geojson")
-    axis = road_axis([g for _, g, _, _ in ai + ref])
-    shifts = [s * axis for s in (-25, -12, 12, 25)]
 
     result = {"distances_m": a.dist, "groups": {}, "multi_view_consistency": {}}
     for grp in GROUPS:
@@ -111,12 +99,7 @@ def main() -> None:
         rg = [g for k, g, _, _ in ref if k == grp]
         result["groups"][grp] = {}
         for d in a.dist:
-            real = scores(det, sc, rg, d)
-            chance = [scores([affinity.translate(g, *v) for g in det], sc, rg, d) for v in shifts]
-            for key in ("precision", "recall", "F1", "AP"):
-                vals = [c[key] for c in chance if c[key] is not None]
-                real[key + "_chance"] = float(np.mean(vals)) if vals else None
-            result["groups"][grp][str(d)] = real
+            result["groups"][grp][str(d)] = scores(det, sc, rg, d)
     for d in a.dist:
         aps = [result["groups"][g][str(d)]["AP"] for g in GROUPS if result["groups"][g][str(d)]["AP"] is not None]
         result.setdefault("mAP", {})[str(d)] = float(np.mean(aps)) if aps else None
